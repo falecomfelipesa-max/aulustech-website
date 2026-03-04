@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça os produtos da Aulus Tech: SonIA, Melhoria360 e Nina. Tecnologia que amplifica o cuidado em saúde.">
+    <title>Produtos | Aulus Tech</title>
+    <link rel="icon" type="image/png" href="assets/images/logo-icon-nobg.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-mint: #4ADEAF; --color-teal: #2BB3A7; --color-ocean: #1B7EA6; --color-navy: #1E3A5F;
+            --color-white: #FFFFFF; --color-gray-50: #F8FAFC; --color-gray-100: #F1F5F9; --color-gray-200: #E2E8F0;
+            --color-gray-400: #94A3B8; --color-gray-500: #64748B; --color-gray-600: #475569; --color-gray-700: #334155;
+            --color-gray-800: #1E293B; --color-gray-900: #0F172A;
+            --color-whatsapp: #25D366; --color-whatsapp-dark: #128C7E; --color-whatsapp-light: #DCF8C6;
+            --font-display: 'Sora', sans-serif; --font-body: 'Plus Jakarta Sans', sans-serif;
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08); --shadow-lg: 0 8px 24px rgba(0,0,0,0.1); --shadow-xl: 0 16px 48px rgba(0,0,0,0.12);
+            --radius-md: 10px; --radius-lg: 16px; --radius-xl: 24px; --radius-full: 9999px;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); font-size: 16px; line-height: 1.618; color: var(--color-gray-700); background: var(--color-white); }
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 32px; }
+        
+        /* NAV */
+        .nav { background: var(--color-navy); position: sticky; top: 0; z-index: 100; }
+        .nav__container { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+        .nav__logo { display: flex; align-items: center; gap: 10px; }
+        .nav__logo img { height: 32px; }
+        .nav__brand { font-family: 'JetBrains Mono', monospace; font-size: 18px; color: white; font-weight: 400; }
+        .nav__brand strong { font-weight: 700; }
+        .nav__links { display: flex; align-items: center; gap: 32px; }
+        .nav__link { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.8); transition: color 0.2s; }
+        .nav__link:hover { color: var(--color-mint); }
+        .nav__link--active { color: var(--color-mint); }
+        .nav__cta { background: var(--color-teal); color: white; padding: 8px 20px; border-radius: var(--radius-full); font-weight: 600; font-size: 14px; transition: all 0.2s; }
+        .nav__cta:hover { background: var(--color-mint); color: var(--color-navy); }
+
+        /* HERO PRODUTOS */
+        .hero-produtos { padding: 80px 0 60px; background: linear-gradient(180deg, var(--color-gray-50) 0%, var(--color-white) 100%); }
+        .hero-produtos__container { text-align: center; max-width: 800px; margin: 0 auto; }
+        .hero-produtos__label { color: var(--color-teal); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; }
+        .hero-produtos__title { font-family: var(--font-display); font-size: 42px; font-weight: 700; color: var(--color-gray-900); margin-bottom: 20px; line-height: 1.2; }
+        .hero-produtos__subtitle { font-size: 18px; color: var(--color-gray-600); max-width: 640px; margin: 0 auto; }
+        .text-gradient { background: linear-gradient(135deg, var(--color-teal) 0%, var(--color-ocean) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+        /* SEÇÃO BASE */
+        .section { padding: 80px 0; }
+        .section--gray { background: var(--color-gray-50); }
+        .section__header { text-align: center; margin-bottom: 48px; }
+        .section__label { color: var(--color-teal); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+        .section__title { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--color-gray-900); margin-bottom: 12px; }
+        .section__subtitle { font-size: 16px; color: var(--color-gray-600); max-width: 600px; margin: 0 auto; }
+
+        /* PRODUTO DESTAQUE - SONIA */
+        .produto-destaque { padding: 100px 0; background: var(--color-white); position: relative; overflow: hidden; }
+        .produto-destaque__container { display: grid; grid-template-columns: 1fr 380px; gap: 80px; align-items: center; position: relative; z-index: 1; }
+        .produto-destaque__content { color: var(--color-gray-900); }
+        .produto-destaque__badge { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, rgba(43,179,167,0.1) 0%, rgba(27,126,166,0.1) 100%); color: var(--color-teal); font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: var(--radius-full); margin-bottom: 24px; }
+        .produto-destaque__badge svg { width: 14px; height: 14px; }
+        .produto-destaque__logo { height: 64px; margin-bottom: 24px; }
+        .produto-destaque__tagline { font-family: var(--font-display); font-size: 28px; font-weight: 700; line-height: 1.3; margin-bottom: 20px; color: var(--color-gray-900); }
+        .produto-destaque__description { font-size: 16px; color: var(--color-gray-600); margin-bottom: 32px; line-height: 1.7; }
+        .produto-destaque__features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 40px; }
+        .produto-destaque__feature { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: var(--color-gray-700); }
+        .produto-destaque__feature svg { width: 20px; height: 20px; color: var(--color-teal); flex-shrink: 0; margin-top: 2px; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: var(--radius-md); font-weight: 600; font-size: 14px; transition: all 0.2s; border: none; cursor: pointer; }
+        .btn--primary { background: linear-gradient(135deg, var(--color-teal) 0%, var(--color-ocean) 100%); color: white; }
+        .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(43,179,167,0.3); }
+        .btn--outline { background: transparent; color: var(--color-teal); border: 1px solid var(--color-gray-200); }
+        .btn--outline:hover { background: var(--color-gray-50); border-color: var(--color-teal); }
+        .produto-destaque__actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+        /* ANIMAÇÃO WHATSAPP */
+        .phone-mockup { width: 100%; max-width: 340px; margin: 0 auto; }
+        .phone-frame { background: #1a1a1a; border-radius: 40px; padding: 12px; box-shadow: 0 25px 80px rgba(0,0,0,0.4), inset 0 0 0 2px #333; }
+        .phone-notch { width: 120px; height: 28px; background: #1a1a1a; border-radius: 0 0 16px 16px; margin: 0 auto; position: relative; top: -1px; z-index: 10; }
+        .phone-screen { background: #0b141a; border-radius: 28px; overflow: hidden; height: 520px; display: flex; flex-direction: column; }
+        
+        /* WhatsApp Header */
+        .wa-header { background: var(--color-whatsapp-dark); padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+        .wa-header__back { color: white; }
+        .wa-header__avatar { width: 40px; height: 40px; background: linear-gradient(135deg, var(--color-teal), var(--color-ocean)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: white; font-size: 14px; }
+        .wa-header__info { flex: 1; }
+        .wa-header__name { color: white; font-weight: 600; font-size: 15px; }
+        .wa-header__status { color: rgba(255,255,255,0.7); font-size: 12px; }
+        .wa-header__actions { display: flex; gap: 16px; color: white; }
+        
+        /* WhatsApp Chat */
+        .wa-chat { flex: 1; padding: 12px; overflow: hidden; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); position: relative; }
+        .wa-messages { display: flex; flex-direction: column; gap: 6px; }
+        
+        /* Mensagens */
+        .wa-msg { max-width: 85%; padding: 6px 10px; border-radius: 8px; font-size: 12px; line-height: 1.4; opacity: 0; transform: translateY(10px); animation: msgAppear 0.4s ease forwards; }
+        .wa-msg--user { background: var(--color-whatsapp-light); align-self: flex-end; border-bottom-right-radius: 2px; }
+        .wa-msg--bot { background: white; align-self: flex-start; border-bottom-left-radius: 2px; }
+        .wa-msg__time { font-size: 9px; color: #667781; text-align: right; margin-top: 2px; }
+        
+        /* Delays das mensagens */
+        .wa-msg:nth-child(1) { animation-delay: 0.5s; }
+        .wa-msg:nth-child(2) { animation-delay: 2s; }
+        .wa-msg:nth-child(3) { animation-delay: 4s; }
+        .wa-msg:nth-child(4) { animation-delay: 5.5s; }
+        .wa-msg:nth-child(5) { animation-delay: 7s; }
+        .wa-msg:nth-child(6) { animation-delay: 8.5s; }
+        .wa-msg:nth-child(7) { animation-delay: 10s; }
+        .wa-msg:nth-child(8) { animation-delay: 12s; }
+        .wa-msg:nth-child(9) { animation-delay: 14s; }
+        .wa-msg:nth-child(10) { animation-delay: 15.5s; }
+        .wa-msg:nth-child(11) { animation-delay: 17s; }
+        .wa-msg:nth-child(12) { animation-delay: 18.5s; }
+        .wa-msg:nth-child(13) { animation-delay: 20s; }
+        .wa-msg:nth-child(14) { animation-delay: 21.5s; }
+        
+        @keyframes msgAppear {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Typing indicator */
+        .wa-typing { display: flex; align-items: center; gap: 4px; padding: 10px 14px; background: white; border-radius: 8px; width: fit-content; opacity: 0; position: absolute; bottom: 60px; left: 12px; }
+        .wa-typing span { width: 6px; height: 6px; background: #667781; border-radius: 50%; animation: typingBounce 1.4s infinite; }
+        .wa-typing span:nth-child(2) { animation-delay: 0.2s; }
+        .wa-typing span:nth-child(3) { animation-delay: 0.4s; }
+        
+        /* Mostrar typing antes de cada resposta do bot */
+        .wa-typing { animation: typingPulse 23s infinite; }
+        @keyframes typingPulse {
+            0%, 6% { opacity: 0; }
+            7%, 8% { opacity: 1; }
+            9%, 22% { opacity: 0; }
+            23%, 24% { opacity: 1; }
+            25%, 36% { opacity: 0; }
+            37%, 38% { opacity: 1; }
+            39%, 50% { opacity: 0; }
+            51%, 52% { opacity: 1; }
+            53%, 64% { opacity: 0; }
+            65%, 66% { opacity: 1; }
+            67%, 78% { opacity: 0; }
+            79%, 80% { opacity: 1; }
+            81%, 100% { opacity: 0; }
+        }
+        
+        /* Botões de opção WhatsApp */
+        .wa-options { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+        .wa-option { background: transparent; border: 1px solid var(--color-whatsapp-dark); color: var(--color-whatsapp-dark); padding: 4px 10px; border-radius: 16px; font-size: 11px; font-weight: 500; }
+        
+        @keyframes typingBounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-4px); }
+        }
+        
+        /* Auto scroll */
+        .wa-messages { animation: autoScroll 23s ease-in-out infinite; }
+        @keyframes autoScroll {
+            0%, 30% { transform: translateY(0); }
+            50%, 70% { transform: translateY(-150px); }
+            85%, 100% { transform: translateY(-300px); }
+        }
+        
+        /* Input WhatsApp */
+        .wa-input { background: #1e2a30; padding: 8px 12px; display: flex; align-items: center; gap: 12px; }
+        .wa-input__field { flex: 1; background: #2a3942; border-radius: 20px; padding: 10px 16px; color: white; font-size: 14px; border: none; }
+        .wa-input__btn { width: 40px; height: 40px; background: var(--color-whatsapp); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; }
+
+        /* OUTROS PRODUTOS */
+        .produtos-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; max-width: 900px; margin: 0 auto; }
+        .produto-card { background: var(--color-white); border: 1px solid var(--color-gray-100); border-radius: var(--radius-xl); padding: 40px; transition: all 0.25s; text-align: center; }
+        .produto-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+        .produto-card__logo { height: 80px; margin: 0 auto 24px; }
+        .produto-card__name { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--color-gray-900); margin-bottom: 8px; }
+        .produto-card__tagline { font-size: 15px; color: var(--color-teal); font-weight: 500; margin-bottom: 16px; }
+        .produto-card__description { font-size: 14px; color: var(--color-gray-600); margin-bottom: 24px; line-height: 1.7; }
+        .produto-card__features { margin-bottom: 24px; text-align: left; display: inline-block; }
+        .produto-card__feature { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--color-gray-700); margin-bottom: 10px; }
+        .produto-card__feature svg { width: 18px; height: 18px; color: var(--color-teal); flex-shrink: 0; margin-top: 1px; }
+        .produto-card__link { display: inline-flex; align-items: center; gap: 6px; color: var(--color-teal); font-weight: 600; font-size: 14px; transition: gap 0.2s; }
+        .produto-card__link:hover { gap: 10px; }
+        .produto-card__link svg { width: 16px; height: 16px; }
+
+        /* DIFERENCIAIS */
+        .diferenciais-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .diferencial { background: var(--color-white); border: 1px solid var(--color-gray-100); border-radius: var(--radius-xl); padding: 32px 24px; text-align: center; transition: all 0.25s; }
+        .diferencial:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+        .diferencial__icon { width: 64px; height: 64px; margin: 0 auto 20px; background: linear-gradient(135deg, rgba(43,179,167,0.1) 0%, rgba(27,126,166,0.1) 100%); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; }
+        .diferencial__icon svg { width: 32px; height: 32px; color: var(--color-teal); }
+        .diferencial__title { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--color-gray-900); margin-bottom: 8px; }
+        .diferencial__text { font-size: 13px; color: var(--color-gray-600); line-height: 1.6; }
+
+        /* CTA FINAL */
+        .cta { padding: 80px 0; }
+        .cta__box { background: linear-gradient(135deg, var(--color-teal) 0%, var(--color-ocean) 100%); border-radius: var(--radius-xl); padding: 64px; text-align: center; }
+        .cta__title { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: white; margin-bottom: 12px; }
+        .cta__subtitle { color: rgba(255,255,255,0.9); margin-bottom: 32px; font-size: 16px; }
+        .btn--white { background: white; color: var(--color-ocean); }
+        .btn--white:hover { background: var(--color-gray-100); transform: translateY(-2px); }
+        .btn--whatsapp { background: #25D366; color: white; }
+        .btn--whatsapp:hover { background: #128C7E; transform: translateY(-2px); }
+        .cta__buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+        /* FOOTER */
+        .footer { background: var(--color-gray-900); color: var(--color-gray-400); padding: 40px 0 20px; }
+        .footer__grid { display: grid; grid-template-columns: 1.618fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+        .footer__brand p { margin-top: 12px; font-size: 13px; max-width: 240px; }
+        .footer__logo { display: flex; align-items: center; gap: 8px; color: white; font-family: var(--font-display); font-weight: 700; }
+        .footer__logo img { height: 28px; filter: brightness(0) invert(1); }
+        .footer__column h4 { color: white; font-weight: 600; font-size: 14px; margin-bottom: 16px; }
+        .footer__column ul li { margin-bottom: 8px; }
+        .footer__column ul li a { font-size: 13px; transition: color 0.2s; }
+        .footer__column ul li a:hover { color: var(--color-teal); }
+        .footer__bottom { padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; font-size: 12px; }
+
+        /* ANIMAÇÕES */
+        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .produto-destaque__container { grid-template-columns: 1fr; text-align: center; }
+            .produto-destaque__features { justify-content: center; }
+            .produto-destaque__actions { justify-content: center; }
+            .phone-mockup { margin-top: 48px; }
+            .produtos-grid { grid-template-columns: 1fr; }
+            .diferenciais-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 640px) {
+            .hero-produtos__title { font-size: 32px; }
+            .produto-destaque__tagline { font-size: 24px; }
+            .produto-destaque__features { grid-template-columns: 1fr; }
+            .diferenciais-grid { grid-template-columns: 1fr; }
+            .footer__grid { grid-template-columns: 1fr; }
+            .nav__links { display: none; }
+        }
+    
+        /* MOBILE MENU */
+        .nav__hamburger { display: none; flex-direction: column; justify-content: center; align-items: center; width: 44px; height: 44px; background: transparent; border: none; cursor: pointer; z-index: 1001; gap: 5px; }
+        .nav__hamburger span { display: block; width: 24px; height: 2.5px; background: white; border-radius: 2px; transition: all 0.3s ease; }
+        .nav__hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .nav__hamburger.active span:nth-child(2) { opacity: 0; }
+        .nav__hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+        .nav__mobile-menu { display: none; position: fixed; top: 70px; left: 0; right: 0; bottom: 0; background: var(--color-navy); z-index: 999; padding: 24px; flex-direction: column; gap: 8px; }
+        .nav__mobile-menu.active { display: flex; }
+        .nav__mobile-menu a { display: block; padding: 16px 20px; font-size: 18px; font-weight: 500; color: rgba(255,255,255,0.9); border-radius: 10px; text-decoration: none; }
+        .nav__mobile-menu a:hover { background: rgba(255,255,255,0.1); }
+        body.menu-open { overflow: hidden; }
+        
+        @media (max-width: 768px) {
+            .nav__hamburger { display: flex; }
+            .nav__links { display: none; }
+            .nav__cta { display: none; }
+            section { padding: 40px 0; }
+            .hero { padding: 100px 0 40px; }
+            .article-header { padding: 90px 0 30px; }
+            .article-content { padding: 0 16px 40px; }
+            .footer { padding: 32px 0 16px; }
+            .footer__grid { gap: 24px; }
+        }
+    
+        /* === HAMBURGER FIX - OVERRIDE FINAL === */
+        .nav__hamburger { 
+            display: none !important; 
+            flex-direction: column !important; 
+            justify-content: center !important; 
+            align-items: center !important; 
+            width: 40px !important; 
+            height: 40px !important; 
+            background: transparent !important; 
+            border: none !important; 
+            cursor: pointer !important; 
+            z-index: 1001 !important; 
+            gap: 5px !important; 
+            padding: 0 !important;
+        }
+        .nav__hamburger span { 
+            display: block !important; 
+            width: 22px !important; 
+            height: 2px !important; 
+            background: white !important; 
+            border-radius: 2px !important; 
+            transition: all 0.3s ease !important; 
+        }
+        .nav__hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg) !important; }
+        .nav__hamburger.active span:nth-child(2) { opacity: 0 !important; }
+        .nav__hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg) !important; }
+        @media (max-width: 768px) {
+            .nav__hamburger { display: flex !important; }
+        }
+    
+        /* === FOOTER COMPACTO === */
+        .footer { padding: 20px 0 12px !important; }
+        .footer__grid { gap: 24px !important; margin-bottom: 20px !important; }
+        .footer__brand p { margin-top: 8px !important; font-size: 12px !important; }
+        .footer__logo img { height: 24px !important; }
+        .footer__column h4 { font-size: 13px !important; margin-bottom: 8px !important; }
+        .footer__column ul li { margin-bottom: 4px !important; }
+        .footer__column ul li a { font-size: 12px !important; }
+        .footer__bottom { padding-top: 12px !important; font-size: 11px !important; }
+        @media (max-width: 768px) {
+            .footer { padding: 16px 0 10px !important; }
+            .footer__grid { gap: 16px !important; margin-bottom: 16px !important; }
+            .footer__bottom { gap: 8px !important; }
+        }
+    
+        /* === FOOTER ALINHAMENTO MOBILE === */
+        @media (max-width: 768px) {
+            .footer__brand { display: flex; flex-direction: column; align-items: center; }
+            .footer__brand p { max-width: none !important; text-align: center !important; }
+            .footer__logo { justify-content: center !important; }
+        }
+    
+        /* === FOOTER PROPORÇÃO ÁUREA === */
+        .footer { padding: 21px 0 13px !important; }
+        .footer__grid { gap: 21px !important; margin-bottom: 21px !important; }
+        .footer__brand p { margin-top: 8px !important; font-size: 13px !important; line-height: 1.618 !important; }
+        .footer__logo { gap: 8px !important; }
+        .footer__logo img { height: 21px !important; }
+        .footer__logo span { font-size: 16px !important; }
+        .footer__column h4 { font-size: 14px !important; margin-bottom: 13px !important; line-height: 1.618 !important; }
+        .footer__column ul li { margin-bottom: 5px !important; }
+        .footer__column ul li a { font-size: 13px !important; line-height: 1.618 !important; }
+        .footer__bottom { padding-top: 13px !important; font-size: 11px !important; }
+        @media (max-width: 768px) {
+            .footer { padding: 21px 13px 13px !important; }
+            .footer__grid { gap: 21px !important; margin-bottom: 13px !important; }
+            .footer__column h4 { margin-bottom: 8px !important; }
+            .footer__bottom { gap: 8px !important; }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/mobile-fix.css">
+</head>
+<body>
+    <!-- NAV -->
+    <nav class="nav">
+        <div class="container nav__container">
+            <a class='nav__logo' href='index.html'>
+                <img src="assets/images/logo-icon-nobg.png" alt="Aulus Tech">
+                <span class="nav__brand"><strong>aulus</strong>tech</span>
+            </a>
+            <ul class="nav__links">
+                <li><a class='nav__link nav__link--active' href='produtos.html'>Produtos</a></li>
+                <li><a class='nav__link' href='sobre.html'>Sobre</a></li>
+                <li><a class='nav__link' href='index.html#dados'>Dados</a></li>
+                <li><a class='nav__link' href='index.html#blog'>Artigos</a></li>
+                <li><a href="#contato" class="nav__cta">Contato</a></li>
+            </ul>
+                        <button class="nav__hamburger" onclick="toggleMenu()" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="nav__mobile-menu" id="mobileMenu">
+            <a href='index.html'>Início</a>
+            <a href='sobre.html'>Sobre</a>
+            <a href='produtos.html'>Produtos</a>
+            <a href='artigos.html'>Artigos</a>
+            <a href='index.html#contato'>Contato</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-produtos">
+        <div class="container hero-produtos__container fade-in">
+            <p class="hero-produtos__label">Nossas Soluções</p>
+            <h1 class="hero-produtos__title">Tecnologia que <span class="text-gradient">amplifica o cuidado</span></h1>
+            <p class="hero-produtos__subtitle">Cada produto nasce de uma dor real identificada na prática clínica e é desenvolvido com rigor científico para gerar impacto mensurável.</p>
+        </div>
+    </section>
+
+    <!-- SONIA - PRODUTO DESTAQUE -->
+    <section class="produto-destaque">
+        <div class="container produto-destaque__container">
+            <div class="produto-destaque__content fade-in">
+                <span class="produto-destaque__badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+                    Lançamento Fevereiro 2026
+                </span>
+                <img src="assets/images/sonia-logo.png" alt="SonIA" class="produto-destaque__logo">
+                <h2 class="produto-destaque__tagline">O profissional cuida do paciente.<br>A SonIA cuida do resto.</h2>
+                <p class="produto-destaque__description">Assistente de inteligência artificial que assume a gestão completa do consultório. Atendimento 24/7 via WhatsApp, prontuário por voz, agenda inteligente e muito mais. Mais tempo para o que importa: o paciente.</p>
+                
+                <div class="produto-destaque__features">
+                    <div class="produto-destaque__feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <span>16 profissões, 117 especialidades</span>
+                    </div>
+                    <div class="produto-destaque__feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <span>IA conversacional no WhatsApp</span>
+                    </div>
+                    <div class="produto-destaque__feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                        <span>Prontuário por voz com CID/TUSS</span>
+                    </div>
+                    <div class="produto-destaque__feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                        <span>Agenda inteligente + CRM</span>
+                    </div>
+                    <div class="produto-destaque__feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                        <span>LGPD compliant, dados no Brasil</span>
+                    </div>
+                    <div class="produto-destaque__feature">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span>Atendimento 24/7, sem espera</span>
+                    </div>
+                </div>
+
+                <div class="produto-destaque__actions">
+                    <a href="#contato" class="btn btn--primary">
+                        Entrar na lista de espera
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="#contato" class="btn btn--outline">Saiba mais</a>
+                </div>
+            </div>
+
+            <!-- MOCKUP WHATSAPP -->
+            <div class="phone-mockup fade-in">
+                <div class="phone-frame">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen">
+                        <div class="wa-header">
+                            <svg class="wa-header__back" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                            <div class="wa-header__avatar">S</div>
+                            <div class="wa-header__info">
+                                <div class="wa-header__name">SonIA Assistente</div>
+                                <div class="wa-header__status">online</div>
+                            </div>
+                            <div class="wa-header__actions">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect width="15" height="14" x="1" y="5" rx="2" ry="2"/></svg>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                        </div>
+                        <div class="wa-chat">
+                            <div class="wa-typing">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <div class="wa-messages">
+                                <div class="wa-msg wa-msg--user">
+                                    Olá! Gostaria de agendar uma consulta
+                                    <div class="wa-msg__time">10:30</div>
+                                </div>
+                                <div class="wa-msg wa-msg--bot">
+                                    Olá! 😊 Sou a SonIA, assistente virtual. Vou ajudar você!
+                                    <br><br>Qual especialidade?
+                                    <div class="wa-options">
+                                        <span class="wa-option">Ginecologia</span>
+                                        <span class="wa-option">Obstetrícia</span>
+                                    </div>
+                                    <div class="wa-msg__time">10:30</div>
+                                </div>
+                                <div class="wa-msg wa-msg--user">
+                                    Ginecologia
+                                    <div class="wa-msg__time">10:31</div>
+                                </div>
+                                <div class="wa-msg wa-msg--bot">
+                                    É sua primeira consulta?
+                                    <div class="wa-options">
+                                        <span class="wa-option">Sim, primeira vez</span>
+                                        <span class="wa-option">Já sou paciente</span>
+                                    </div>
+                                    <div class="wa-msg__time">10:31</div>
+                                </div>
+                                <div class="wa-msg wa-msg--user">
+                                    Já sou paciente
+                                    <div class="wa-msg__time">10:31</div>
+                                </div>
+                                <div class="wa-msg wa-msg--bot">
+                                    Ótimo! 📅 Horários disponíveis:
+                                    <br><br>
+                                    <strong>Seg 27/01</strong> - 14:00, 15:30<br>
+                                    <strong>Qua 29/01</strong> - 09:00, 10:30
+                                    <div class="wa-msg__time">10:31</div>
+                                </div>
+                                <div class="wa-msg wa-msg--user">
+                                    Quarta às 9h
+                                    <div class="wa-msg__time">10:32</div>
+                                </div>
+                                <div class="wa-msg wa-msg--bot">
+                                    ✅ <strong>Agendado!</strong><br><br>
+                                    📋 Ginecologia<br>
+                                    📅 Qua, 29/01 às 09:00<br>
+                                    👨‍⚕️ Dr. Felipe Sá Ferreira<br>
+                                    📍 Rua das Flores, 123
+                                    <div class="wa-msg__time">10:32</div>
+                                </div>
+                                <div class="wa-msg wa-msg--bot">
+                                    💳 Forma de pagamento?
+                                    <div class="wa-options">
+                                        <span class="wa-option">Particular</span>
+                                        <span class="wa-option">Convênio</span>
+                                    </div>
+                                    <div class="wa-msg__time">10:32</div>
+                                </div>
+                                <div class="wa-msg wa-msg--user">
+                                    Convênio Unimed
+                                    <div class="wa-msg__time">10:33</div>
+                                </div>
+                                <div class="wa-msg wa-msg--bot">
+                                    ✅ Unimed registrado!<br>
+                                    📎 Envie foto da carteirinha
+                                    <div class="wa-msg__time">10:33</div>
+                                </div>
+                                <div class="wa-msg wa-msg--user">
+                                    📷 [Foto enviada]
+                                    <div class="wa-msg__time">10:34</div>
+                                </div>
+                                <div class="wa-msg wa-msg--bot">
+                                    Perfeito, Maria! Tudo certo! 💚<br><br>
+                                    📩 Enviarei lembrete 24h antes.<br>
+                                    Até dia 29! 👋
+                                    <div class="wa-msg__time">10:34</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="wa-input">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8696a0" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>
+                            <div class="wa-input__field">Mensagem</div>
+                            <div class="wa-input__btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUTROS PRODUTOS -->
+    <section class="section section--gray">
+        <div class="container">
+            <div class="section__header fade-in">
+                <p class="section__label">Mais Soluções</p>
+                <h2 class="section__title">Ecossistema completo para saúde</h2>
+                <p class="section__subtitle">Ferramentas especializadas que se integram para transformar a gestão em saúde.</p>
+            </div>
+
+            <div class="produtos-grid">
+                <!-- MELHORIA360 -->
+                <article class="produto-card fade-in">
+                    <img src="assets/images/melhoria-logo.png" alt="Melhoria360" class="produto-card__logo">
+                    <h3 class="produto-card__name">Melhoria360</h3>
+                    <p class="produto-card__tagline">A metodologia IHI automatizada por IA</p>
+                    <p class="produto-card__description">Transforme dados em melhoria contínua. Do hospital ao sistema de saúde, com validação científica para publicação acadêmica.</p>
+                    <div class="produto-card__features">
+                        <div class="produto-card__feature">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                            <span>Motor SPC + 8 Regras de Nelson</span>
+                        </div>
+                        <div class="produto-card__feature">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                            <span>Ciclos PDSA automatizados</span>
+                        </div>
+                        <div class="produto-card__feature">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                            <span>Detecção de fases + CUSUM</span>
+                        </div>
+                        <div class="produto-card__feature">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                            <span>Dashboards em tempo real</span>
+                        </div>
+                    </div>
+                    <a href="#contato" class="produto-card__link">
+                        Solicitar demonstração
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </article>
+
+                <!-- NINA -->
+                <article class="produto-card fade-in">
+                    <img src="assets/images/nina-logo.png" alt="Nina" class="produto-card__logo">
+                    <h3 class="produto-card__name">Nina</h3>
+                    <p class="produto-card__tagline">A Caderneta da Gestante digital do Brasil</p>
+                    <p class="produto-card__description">Ecossistema completo que digitaliza os padrões MS/FEBRASGO. Para gestantes, profissionais e gestores de saúde pública.</p>
+                    <div class="produto-card__features">
+                        <div class="produto-card__feature">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                            <span>Caderneta MS digitalizada</span>
+                        </div>
+                        <div class="produto-card__feature">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                            <span>Protocolos FEBRASGO integrados</span>
+                        </div>
+                        <div class="produto-card__feature">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                            <span>IA preditiva para gestação de risco</span>
+                        </div>
+                        <div class="produto-card__feature">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                            <span>Modo parceiro/acompanhante</span>
+                        </div>
+                    </div>
+                    <a href="#contato" class="produto-card__link">
+                        Conhecer o projeto
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section class="section">
+        <div class="container">
+            <div class="section__header fade-in">
+                <p class="section__label">Por que Aulus Tech?</p>
+                <h2 class="section__title">Diferenciais que importam</h2>
+            </div>
+
+            <div class="diferenciais-grid">
+                <div class="diferencial fade-in">
+                    <div class="diferencial__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    </div>
+                    <h3 class="diferencial__title">Validação Científica</h3>
+                    <p class="diferencial__text">Metodologia IHI aplicada. Fellow do Institute for Healthcare Improvement.</p>
+                </div>
+                <div class="diferencial fade-in">
+                    <div class="diferencial__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+                    </div>
+                    <h3 class="diferencial__title">Feito por Quem Entende</h3>
+                    <p class="diferencial__text">Médico e Mestre em Saúde Pública pela USP. Conhecemos a dor na prática.</p>
+                </div>
+                <div class="diferencial fade-in">
+                    <div class="diferencial__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                    </div>
+                    <h3 class="diferencial__title">IA Responsável</h3>
+                    <p class="diferencial__text">Ética, transparência e privacidade. LGPD compliant, dados no Brasil.</p>
+                </div>
+                <div class="diferencial fade-in">
+                    <div class="diferencial__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                    </div>
+                    <h3 class="diferencial__title">Suporte Humanizado</h3>
+                    <p class="diferencial__text">Tecnologia com empatia. Atendimento real por quem entende de saúde.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta" id="contato">
+        <div class="container">
+            <div class="cta__box fade-in">
+                <h2 class="cta__title">Quer saber mais sobre nossas soluções?</h2>
+                <p class="cta__subtitle">Entre em contato e descubra como podemos ajudar a transformar sua prática.</p>
+                <div class="cta__buttons">
+                    <a href="https://wa.me/5554999308550?text=Ol%C3%A1%20entrei%20em%20contato%20atrav%C3%A9s%20do%20site%20aulustech.com.br%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es" target="_blank" class="btn btn--whatsapp">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        WhatsApp
+                    </a>
+                    <a href="mailto:contato@aulustech.com.br" class="btn btn--white">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        E-mail
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <div class="footer__logo">
+                        <img src="assets/images/logo-icon-nobg.png" alt="Aulus Tech">
+                        <span>aulus<strong>tech</strong></span>
+                    </div>
+                    <p>Diagnóstico, consultoria e tecnologia para transformar a saúde.</p>
+                </div>
+                <div class="footer__column">
+                    <h4>Produtos</h4>
+                    <ul>
+                        <li><a href="#contato">SonIA</a></li>
+                        <li><a href="#contato">Melhoria360</a></li>
+                        <li><a href="#contato">Nina</a></li>
+                    </ul>
+                </div>
+                <div class="footer__column">
+                    <h4>Empresa</h4>
+                    <ul>
+                        <li><a href='sobre.html'>Sobre</a></li>
+                        <li><a href='index.html#blog'>Artigos</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer__column">
+                    <h4>Redes</h4>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/company/aulustech/" target="_blank">LinkedIn</a></li>
+                        <li><a href="https://www.instagram.com/aulusneto/" target="_blank">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>© 2025 Aulus Tech. Todos os direitos reservados.</p>
+                <p>Florianópolis, SC — Brasil</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fade-in observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+    <script>
+    function toggleMenu() {
+        document.querySelector('.nav__hamburger').classList.toggle('active');
+        document.getElementById('mobileMenu').classList.toggle('active');
+        document.body.classList.toggle('menu-open');
+    }
+    </script>
+</body>
+</html>
+
+

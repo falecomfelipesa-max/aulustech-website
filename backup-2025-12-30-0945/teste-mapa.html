@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Teste Mapa Brasil</title>
+    <style>
+        body { font-family: Arial; padding: 40px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; }
+        img { width: 100%; max-width: 600px; display: block; margin: 20px auto; border: 1px solid #ddd; background: white; padding: 20px; }
+    
+        /* MOBILE MENU */
+        .nav__hamburger { display: none; flex-direction: column; justify-content: center; align-items: center; width: 44px; height: 44px; background: transparent; border: none; cursor: pointer; z-index: 1001; gap: 5px; }
+        .nav__hamburger span { display: block; width: 24px; height: 2.5px; background: white; border-radius: 2px; transition: all 0.3s ease; }
+        .nav__hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .nav__hamburger.active span:nth-child(2) { opacity: 0; }
+        .nav__hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+        .nav__mobile-menu { display: none; position: fixed; top: 70px; left: 0; right: 0; bottom: 0; background: var(--color-navy); z-index: 999; padding: 24px; flex-direction: column; gap: 8px; }
+        .nav__mobile-menu.active { display: flex; }
+        .nav__mobile-menu a { display: block; padding: 16px 20px; font-size: 18px; font-weight: 500; color: rgba(255,255,255,0.9); border-radius: 10px; text-decoration: none; }
+        .nav__mobile-menu a:hover { background: rgba(255,255,255,0.1); }
+        body.menu-open { overflow: hidden; }
+        
+        @media (max-width: 768px) {
+            .nav__hamburger { display: flex; }
+            .nav__links { display: none; }
+            .nav__cta { display: none; }
+            section { padding: 40px 0; }
+            .hero { padding: 100px 0 40px; }
+            .article-header { padding: 90px 0 30px; }
+            .article-content { padding: 0 16px 40px; }
+            .footer { padding: 40px 0 20px; }
+            .footer__grid { gap: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Teste do Mapa do Brasil</h1>
+        <p>Se o mapa abaixo aparecer corretamente (Brasil inteiro, colorido), o arquivo SVG está OK.</p>
+        <img src="assets/images/brazil-colored.svg" alt="Mapa do Brasil">
+        <p>Se aparecer quebrado, limpe o cache do navegador (Ctrl+Shift+Delete) e tente novamente.</p>
+    </div>
+    <script>
+    function toggleMenu() {
+        document.querySelector('.nav__hamburger').classList.toggle('active');
+        document.getElementById('mobileMenu').classList.toggle('active');
+        document.body.classList.toggle('menu-open');
+    }
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDSA na prática: reduzindo tempo de espera em UBS | Aulus Tech</title>
+    <meta name="description" content="Caso prático de aplicação do ciclo PDSA para reduzir tempo de espera em Unidade Básica de Saúde. Metodologia IHI aplicada ao SUS.">
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://aulustech.com.br/artigo-pdsa-ubs.html">
+    <meta property="og:title" content="PDSA na pratica reduzindo tempo de espera em UBS | Aulus Tech">
+    <meta property="og:image" content="https://aulustech.com.br/assets/images/og-pdsa-ubs.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://aulustech.com.br/assets/images/og-pdsa-ubs.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        :root {
+            --color-teal: #2BB3A7;
+            --color-ocean: #1B7EA6;
+            --color-navy: #1E3A5F;
+            --color-mint: #4ADEAF;
+            --color-white: #FFFFFF;
+            --color-gray-50: #F8FAFB;
+            --color-gray-100: #EEF2F5;
+            --color-gray-200: #E1E7EC;
+            --color-gray-400: #94A3B4;
+            --color-gray-500: #6B7A8C;
+            --color-gray-600: #4A5568;
+            --color-gray-700: #374151;
+            --color-gray-900: #1A202C;
+            --font-display: 'Plus Jakarta Sans', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --shadow-sm: 0 1px 2px rgba(30, 58, 95, 0.05);
+            --shadow-md: 0 4px 12px rgba(30, 58, 95, 0.08);
+            --shadow-lg: 0 8px 24px rgba(30, 58, 95, 0.12);
+            --shadow-xl: 0 16px 48px rgba(30, 58, 95, 0.16);
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 100px;
+        }
+        
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); color: var(--color-gray-700); line-height: 1.6; background: var(--color-white); }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; height: auto; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        
+        /* NAV */
+                .nav { background: var(--color-navy); position: sticky; top: 0; z-index: 100; }
+        .nav__container { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+        .nav__logo { display: flex; align-items: center; gap: 10px; }
+        .nav__logo img { height: 32px; }
+        .nav__brand { font-family: 'JetBrains Mono', monospace; font-size: 18px; color: white; font-weight: 400; }
+        .nav__brand strong { font-weight: 700; }
+        .nav__links { display: flex; align-items: center; gap: 32px; list-style: none; margin: 0; padding: 0; }
+        .nav__link { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.8); transition: color 0.2s; }
+        .nav__link:hover { color: var(--color-mint); }
+        .nav__cta { background: var(--color-teal); color: white; padding: 8px 20px; border-radius: var(--radius-full); font-weight: 600; font-size: 14px; transition: all 0.2s; }
+        .nav__cta:hover { background: var(--color-mint); color: var(--color-navy); }
+        
+        /* ARTICLE HEADER */
+        .article-header {
+            padding: 140px 0 60px;
+            background: linear-gradient(180deg, var(--color-gray-50) 0%, var(--color-white) 100%);
+        }
+        .article-header__container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .article-header__back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-gray-500);
+            margin-bottom: 32px;
+            transition: color 0.2s;
+        }
+        .article-header__back:hover {
+            color: var(--color-teal);
+        }
+        .article-header__back svg {
+            width: 16px;
+            height: 16px;
+        }
+        .article-header__tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-teal);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+        }
+        .article-header__title {
+            font-family: var(--font-display);
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--color-gray-900);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .article-header__excerpt {
+            font-size: 20px;
+            color: var(--color-gray-500);
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+        .article-header__meta {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--color-gray-100);
+        }
+        .article-header__author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .article-header__author-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .article-header__author-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-gray-900);
+        }
+        .article-header__author-info span {
+            font-size: 13px;
+            color: var(--color-gray-500);
+        }
+        .article-header__stats {
+            display: flex;
+            gap: 20px;
+            margin-left: auto;
+        }
+        .article-header__stat {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--color-gray-500);
+        }
+        .article-header__stat svg {
+            width: 16px;
+            height: 16px;
+        }
+        
+        /* ARTICLE COVER */
+        .article-cover {
+            max-width: 900px;
+            margin: 0 auto 48px;
+            padding: 0 24px;
+        }
+        .article-cover__image {
+            width: 100%;
+            aspect-ratio: 1200/630;
+            border-radius: var(--radius-xl);
+            
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 40px;
+        }
+        .article-cover__image svg {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+        }
+        
+        /* ARTICLE CONTENT */
+        .article-content {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+        .article-content h2 {
+            font-family: var(--font-display);
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--color-gray-900);
+            margin: 48px 0 20px;
+            line-height: 1.3;
+        }
+        .article-content h3 {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--color-gray-900);
+            margin: 36px 0 16px;
+            line-height: 1.3;
+        }
+        .article-content p {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 24px;
+            color: var(--color-gray-700);
+        }
+        .article-content p:first-of-type {
+            font-size: 19px;
+            color: var(--color-gray-600);
+        }
+        .article-content ul, .article-content ol {
+            margin: 24px 0;
+            padding-left: 24px;
+        }
+        .article-content li {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 12px;
+            color: var(--color-gray-700);
+            list-style: disc;
+        }
+        .article-content ol li {
+            list-style: decimal;
+        }
+        .article-content blockquote {
+            margin: 32px 0;
+            padding: 24px 32px;
+            background: var(--color-gray-50);
+            border-left: 4px solid var(--color-teal);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+        .article-content blockquote p {
+            font-size: 18px;
+            font-style: italic;
+            color: var(--color-gray-600);
+            margin-bottom: 8px;
+        }
+        .article-content blockquote cite {
+            font-size: 14px;
+            color: var(--color-gray-500);
+            font-style: normal;
+        }
+        .article-content a {
+            color: var(--color-teal);
+            text-decoration: underline;
+        }
+        .article-content a:hover {
+            color: var(--color-ocean);
+        }
+        .article-content strong {
+            font-weight: 600;
+            color: var(--color-gray-900);
+        }
+        
+        /* CALLOUT BOX */
+        .callout {
+            margin: 32px 0;
+            padding: 24px;
+            background: linear-gradient(135deg, rgba(43,179,167,0.08) 0%, rgba(27,126,166,0.08) 100%);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(43,179,167,0.2);
+        }
+        .callout__title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--color-teal);
+            margin-bottom: 12px;
+        }
+        .callout__title svg {
+            width: 20px;
+            height: 20px;
+        }
+        .callout p {
+            font-size: 15px;
+            color: var(--color-gray-600);
+            margin-bottom: 0;
+        }
+        
+        /* CASE BOX */
+        .case-box {
+            margin: 32px 0;
+            padding: 28px;
+            background: var(--color-gray-50);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-gray-200);
+        }
+        .case-box__header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .case-box__icon {
+            width: 40px;
+            height: 40px;
+            background: var(--color-teal);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .case-box__icon svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+        }
+        .case-box__label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-teal);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .case-box__title {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--color-gray-900);
+        }
+        .case-box p {
+            font-size: 15px;
+            color: var(--color-gray-600);
+            margin-bottom: 0;
+            line-height: 1.7;
+        }
+        
+        /* ARTICLE FOOTER */
+        .article-footer {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .article-footer__tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 32px 0;
+            border-top: 1px solid var(--color-gray-100);
+        }
+        .article-footer__tag {
+            padding: 6px 14px;
+            background: var(--color-gray-100);
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--color-gray-600);
+            transition: all 0.2s;
+        }
+        .article-footer__tag:hover {
+            background: var(--color-teal);
+            color: white;
+        }
+        
+        /* AUTHOR BOX */
+        .author-box {
+            margin: 48px 0;
+            padding: 32px;
+            background: var(--color-gray-50);
+            border-radius: var(--radius-xl);
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+        .author-box__image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .author-box__content h4 {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--color-gray-900);
+            margin-bottom: 4px;
+        }
+        .author-box__content h5 {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-teal);
+            margin-bottom: 12px;
+        }
+        .author-box__content p {
+            font-size: 14px;
+            color: var(--color-gray-600);
+            line-height: 1.6;
+        }
+        
+        /* RELATED ARTICLES */
+        .related {
+            padding: 80px 0;
+            background: var(--color-gray-50);
+        }
+        .related__header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .related__title {
+            font-family: var(--font-display);
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--color-gray-900);
+        }
+        .related__grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .related-card {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .related-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        .related-card__image {
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .related-card__image svg {
+            width: 60px;
+            height: 60px;
+            color: white;
+        }
+        .related-card--teal .related-card__image { background: transparent; }
+        .related-card--ocean .related-card__image { background: transparent; }
+        .related-card--mint .related-card__image { background: transparent; }
+        .related-card__content {
+            padding: 20px;
+        }
+        .related-card__tag {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--color-teal);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .related-card__title {
+            font-family: var(--font-display);
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--color-gray-900);
+            line-height: 1.4;
+        }
+        
+        /* FOOTER */
+        .footer { background: var(--color-gray-900); color: var(--color-gray-400); padding: 40px 0 20px; }
+        .footer__grid { display: grid; grid-template-columns: 1.618fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+        .footer__brand p { margin-top: 12px; font-size: 13px; max-width: 240px; }
+        .footer__logo { display: flex; align-items: center; gap: 8px; color: white; font-family: var(--font-display); font-weight: 700; }
+        .footer__logo img { height: 28px; filter: brightness(0) invert(1); }
+        .footer__column h4 { color: white; font-weight: 600; font-size: 14px; margin-bottom: 16px; }
+        .footer__column ul { list-style: none; margin: 0; padding: 0; }
+        .footer__column ul li { margin-bottom: 8px; }
+        .footer__column ul li a { font-size: 13px; transition: color 0.2s; }
+        .footer__column ul li a:hover { color: var(--color-teal); }
+        .footer__bottom { padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: space-between; font-size: 12px; }
+        
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .related__grid { grid-template-columns: repeat(2, 1fr); }
+            .footer__grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav__links { display: none; }
+            .article-header__title { font-size: 28px; }
+            .article-header__excerpt { font-size: 17px; }
+            .article-header__meta { flex-direction: column; align-items: flex-start; gap: 16px; }
+            .article-header__stats { margin-left: 0; }
+            .article-content h2 { font-size: 24px; }
+            .related__grid { grid-template-columns: 1fr; max-width: 400px; }
+            .author-box { flex-direction: column; text-align: center; align-items: center; }
+            .footer__grid { grid-template-columns: 1fr; text-align: center; }
+        }
+    
+        /* HAMBURGER */
+        .nav__mobile-menu { display: none; position: fixed; top: 68px; left: 0; right: 0; bottom: 0; background: var(--color-navy); z-index: 999; padding: 24px; flex-direction: column; gap: 8px; }
+        .nav__mobile-menu.active { display: flex; }
+        .nav__mobile-menu a { display: block; padding: 16px 20px; font-size: 18px; font-weight: 500; color: rgba(255,255,255,0.9); border-radius: 10px; }
+        body.menu-open { overflow: hidden; }
+        /* SHARE */.share-buttons { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 24px 0; border-top: 1px solid #E1E7EC; margin-top: 40px; }
+        .share-buttons__label { font-size: 14px; font-weight: 600; color: #4A5568; }
+        .share-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 100px; font-size: 13px; font-weight: 600; border: none; cursor: pointer; text-decoration: none; }
+        .share-btn svg { width: 18px; height: 18px; }
+        .share-btn--whatsapp { background: #25D366; color: white; }
+        .share-btn--linkedin { background: #0A66C2; color: white; }
+        .share-btn--twitter { background: #000; color: white; }
+        .share-btn--copy { background: #EEF2F5; color: #374151; }
+        .share-btn--copy.copied { background: #2BB3A7; color: white; }
+        /* IMAGES */.article-cover__image { position: relative; }
+        .article-cover__image img { width: 100%; height: auto; object-fit: contain; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        
+        .related-card__image { position: relative; overflow: hidden; }
+        .related-card__image img { width: 100%; height: 100%; object-fit: cover; }
+        
+        @media (max-width: 768px) { .nav__hamburger { display: flex; } .nav__links { display: none; } .article-header { padding: 100px 0 40px; } .article-header__title { font-size: 28px; } .related__grid { grid-template-columns: 1fr; } .share-btn span { display: none; } .share-btn { padding: 12px; } }
+    
+        
+    
+        /* CAPA ELEGANTE */
+        .article-cover {
+            max-width: 900px;
+            margin: 0 auto 48px;
+            padding: 0 24px;
+        }
+        .article-cover__image {
+            position: relative;
+            border-radius: 20px;
+            overflow: visible;
+        }
+        .article-cover__image img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(30, 58, 95, 0.15);
+            display: block;
+        }
+    
+        /* MOBILE MENU */
+        .nav__mobile-menu { display: none; position: fixed; top: 70px; left: 0; right: 0; bottom: 0; background: var(--color-navy); z-index: 999; padding: 24px; flex-direction: column; gap: 8px; }
+        .nav__mobile-menu.active { display: flex; }
+        .nav__mobile-menu a { display: block; padding: 16px 20px; font-size: 18px; font-weight: 500; color: rgba(255,255,255,0.9); border-radius: 10px; text-decoration: none; }
+        .nav__mobile-menu a:hover { background: rgba(255,255,255,0.1); }
+        body.menu-open { overflow: hidden; }
+        
+        @media (max-width: 768px) {
+            .nav__links { display: none; }
+            .nav__cta { display: none; }
+            section { padding: 40px 0; }
+            .hero { padding: 100px 0 40px; }
+            .article-header { padding: 90px 0 30px; }
+            .article-content { padding: 0 16px 40px; }
+            .footer { padding: 32px 0 16px; }
+            .footer__grid { gap: 24px; }
+        }
+    
+        /* HEADER MELHORADO */
+        .article-header__back { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--color-gray-500); margin-bottom: 20px; }
+        .article-header__tag { display: inline-block; font-size: 11px; font-weight: 700; color: var(--color-teal); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; background: rgba(43, 179, 167, 0.1); padding: 6px 12px; border-radius: 4px; }
+    
+        /* === PDSA11 CORREÇÕES FINAIS === */
+        /* Header melhorado */
+        .article-header__back { margin-bottom: 20px !important; }
+        .article-header__tag { display: inline-block; font-size: 11px; font-weight: 700; color: var(--color-teal); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; background: rgba(43, 179, 167, 0.1); padding: 6px 12px; border-radius: 4px; }
+        
+        /* Imagem maior no mobile */
+        @media (max-width: 768px) {
+            .article-cover { padding: 0 !important; margin: 0 auto 24px !important; max-width: 100% !important; }
+            .article-cover__image { padding: 0 !important; border-radius: 0 !important; }
+            .article-cover__image img { border-radius: 0 !important; }
+            .article-header { padding: 80px 0 20px !important; }
+            .article-content { padding: 0 16px 32px !important; }
+            
+            /* Footer compacto */
+            .footer { padding: 24px 16px 16px !important; }
+            .footer__grid { gap: 16px !important; }
+            .footer__column { margin-bottom: 8px; }
+            .footer__column h4 { font-size: 13px !important; margin-bottom: 6px !important; }
+            .footer__column a, .footer__column p { font-size: 12px !important; line-height: 1.4 !important; }
+            .footer__column ul { gap: 4px; }
+            .footer__column li { margin-bottom: 2px; }
+            .footer__bottom { padding-top: 12px !important; font-size: 11px !important; }
+        }
+    
+        /* === HAMBURGER FIX - OVERRIDE FINAL === */
+        @media (max-width: 768px) {
+        }
+    
+        /* === FOOTER ALINHAMENTO MOBILE === */
+        @media (max-width: 768px) {
+            .footer__brand { display: flex; flex-direction: column; align-items: center; }
+            .footer__brand p { max-width: none !important; text-align: center !important; }
+            .footer__logo { justify-content: center !important; }
+        }
+    
+        /* === FOOTER PROPORÇÃO ÁUREA === */
+        .footer { padding: 21px 0 13px !important; }
+        .footer__grid { gap: 21px !important; margin-bottom: 21px !important; }
+        .footer__brand p { margin-top: 8px !important; font-size: 13px !important; line-height: 1.618 !important; }
+        .footer__logo { gap: 8px !important; }
+        .footer__logo img { height: 21px !important; }
+        .footer__logo span { font-size: 16px !important; }
+        .footer__column h4 { font-size: 14px !important; margin-bottom: 13px !important; line-height: 1.618 !important; }
+        .footer__column ul li { margin-bottom: 5px !important; }
+        .footer__column ul li a { font-size: 13px !important; line-height: 1.618 !important; }
+        .footer__bottom { padding-top: 13px !important; font-size: 11px !important; }
+        @media (max-width: 768px) {
+            .footer { padding: 21px 13px 13px !important; }
+            .footer__grid { gap: 21px !important; margin-bottom: 13px !important; }
+            .footer__column h4 { margin-bottom: 8px !important; }
+            .footer__bottom { gap: 8px !important; }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/mobile-fix.css">
+</head>
+<body>
+    <!-- NAV -->
+        <nav class="nav">
+        <div class="container nav__container">
+            <a class='nav__logo' href='index.html'>
+                <img src="assets/images/logo-icon-nobg.png" alt="Aulus Tech">
+                <span class="nav__brand"><strong>aulus</strong>tech</span>
+            </a>
+            <ul class="nav__links">
+                <li><a class='nav__link' href='index.html#como-trabalhamos'>Como Trabalhamos</a></li>
+                <li><a class='nav__link' href='produtos.html'>Produtos</a></li>
+                <li><a class='nav__link' href='sobre.html'>Sobre</a></li>
+                <li><a class='nav__link' href='index.html#dados'>Dados</a></li>
+                <li><a class='nav__link' href='artigos.html'>Artigos</a></li>
+                <li><a class='nav__cta' href='index.html#contato'>Contato</a></li>
+            </ul>
+                        <button class="nav__hamburger" onclick="toggleMenu()" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="nav__mobile-menu" id="mobileMenu">
+            <a href='index.html'>Início</a>
+            <a href='sobre.html'>Sobre</a>
+            <a href='produtos.html'>Produtos</a>
+            <a href='artigos.html'>Artigos</a>
+            <a href='index.html#contato'>Contato</a>
+        </div>
+    </nav>
+
+    <!-- ARTICLE HEADER -->
+    <header class="article-header">
+        <div class="container">
+            <div class="article-header__container">
+                <a class='article-header__back' href='artigos.html'>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                    Voltar aos Artigos
+                </a>
+                <p class="article-header__tag">Casos Práticos</p>
+                <h1 class="article-header__title">PDSA na prática: reduzindo tempo de espera em UBS</h1>
+                <p class="article-header__excerpt">
+                    Como uma equipe de atenção primária usou ciclos rápidos de melhoria para 
+                    reduzir em 40% o tempo de espera dos pacientes — e o que você pode aprender com eles.
+                </p>
+                <div class="article-header__meta">
+                    <div class="article-header__author">
+                        <img src="assets/images/felipe-sa-ferreira.jpg" alt="Dr. Felipe Sá Ferreira" class="article-header__author-img">
+                        <div class="article-header__author-info">
+                            <h4>Dr. Felipe Sá Ferreira</h4>
+                            <span>Fundador, Aulus Tech</span>
+                        </div>
+                    </div>
+                    <div class="article-header__stats">
+                        <span class="article-header__stat">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            20 Dez 2025
+                        </span>
+                        <span class="article-header__stat">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            7 min de leitura
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ARTICLE COVER -->
+    <div class="article-cover">
+        <div class="article-cover__image">
+            <img src="assets/images/og-pdsa-ubs.png" alt="PDSA na pratica reduzindo tempo de espera em UBS">
+        </div>
+    </div>
+
+    <!-- ARTICLE CONTENT -->
+    <article class="article-content">
+        <p>
+            Era uma manhã típica na UBS Vila Esperança: a sala de espera lotada, pacientes 
+            impacientes olhando para o relógio, e uma equipe de saúde frustrada por não 
+            conseguir atender a todos com a qualidade que gostariam. O tempo médio de espera 
+            havia chegado a 52 minutos — quase uma hora para ser atendido.
+        </p>
+
+        <p>
+            A enfermeira coordenadora, após participar de uma capacitação sobre Ciência da 
+            Melhoria, decidiu que era hora de mudar. Não com grandes reformas ou contratações 
+            impossíveis, mas com pequenas mudanças testadas rapidamente. Ela introduziu o 
+            ciclo PDSA à equipe.
+        </p>
+
+        <h2>O que é o ciclo PDSA?</h2>
+
+        <p>
+            PDSA significa Plan-Do-Study-Act (Planejar-Fazer-Estudar-Agir). É uma metodologia 
+            desenvolvida por Walter Shewhart e popularizada por W. Edwards Deming para testar 
+            mudanças em pequena escala antes de implementá-las amplamente.
+        </p>
+
+        <p>
+            O ciclo PDSA é a espinha dorsal do Model for Improvement do IHI (Institute for 
+            Healthcare Improvement), que propõe três perguntas fundamentais:
+        </p>
+
+        <ol>
+            <li><strong>O que estamos tentando alcançar?</strong> (Objetivo)</li>
+            <li><strong>Como saberemos que uma mudança é uma melhoria?</strong> (Medidas)</li>
+            <li><strong>Que mudanças podemos fazer que resultarão em melhoria?</strong> (Ideias)</li>
+        </ol>
+
+        <p>
+            Cada ciclo PDSA testa uma ideia específica, coleta dados, analisa resultados e 
+            decide os próximos passos. A beleza está na velocidade: ciclos podem durar dias, 
+            não meses.
+        </p>
+
+        <div class="callout">
+            <h4 class="callout__title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                Princípio fundamental
+            </h4>
+            <p>
+                O PDSA não é sobre acertar de primeira. É sobre aprender rápido. Cada ciclo 
+                gera conhecimento que informa o próximo, criando um processo iterativo de 
+                descoberta e melhoria.
+            </p>
+        </div>
+
+        <h2>O caso da UBS Vila Esperança</h2>
+
+        <p>
+            A equipe definiu seu objetivo: reduzir o tempo médio de espera de 52 para 30 
+            minutos em 8 semanas. Como medida, usariam o tempo entre a chegada do paciente 
+            e o início do atendimento, medido diariamente.
+        </p>
+
+        <p>
+            Mas que mudanças testar? Em uma sessão de brainstorming, a equipe listou várias 
+            ideias: reorganizar a agenda, criar triagem rápida, melhorar o fluxo de prontuários, 
+            separar demanda espontânea de consultas agendadas. Decidiram começar pelo mais 
+            simples.
+        </p>
+
+        <h3>Ciclo 1: Reorganização da agenda</h3>
+
+        <div class="case-box">
+            <div class="case-box__header">
+                <div class="case-box__icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <div>
+                    <p class="case-box__label">PDSA Ciclo 1</p>
+                    <h4 class="case-box__title">Reservar 20% da agenda para encaixes</h4>
+                </div>
+            </div>
+            <p>
+                <strong>Plan:</strong> A hipótese era que muitos atrasos vinham de encaixes 
+                não previstos. Reservariam 4 vagas por turno para demanda espontânea.<br><br>
+                <strong>Do:</strong> Testaram por 5 dias com um médico.<br><br>
+                <strong>Study:</strong> O tempo de espera caiu de 52 para 45 minutos. Melhora 
+                de 13%, mas pacientes agendados reclamaram de menos vagas.<br><br>
+                <strong>Act:</strong> Adaptar — reduzir para 3 vagas reservadas e continuar testando.
+            </p>
+        </div>
+
+        <h3>Ciclo 2: Triagem por técnico de enfermagem</h3>
+
+        <div class="case-box">
+            <div class="case-box__header">
+                <div class="case-box__icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+                <div>
+                    <p class="case-box__label">PDSA Ciclo 2</p>
+                    <h4 class="case-box__title">Triagem rápida na chegada</h4>
+                </div>
+            </div>
+            <p>
+                <strong>Plan:</strong> Técnico de enfermagem faria triagem inicial de 3 minutos 
+                para identificar urgências e direcionar fluxo.<br><br>
+                <strong>Do:</strong> Implementaram por 1 semana no turno da manhã.<br><br>
+                <strong>Study:</strong> Tempo de espera caiu para 38 minutos. Urgências foram 
+                identificadas mais rápido. Equipe relatou menos interrupções.<br><br>
+                <strong>Act:</strong> Adotar — expandir para turno da tarde.
+            </p>
+        </div>
+
+        <h3>Ciclo 3: Prontuário preparado</h3>
+
+        <div class="case-box">
+            <div class="case-box__header">
+                <div class="case-box__icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                </div>
+                <div>
+                    <p class="case-box__label">PDSA Ciclo 3</p>
+                    <h4 class="case-box__title">Separação prévia de prontuários</h4>
+                </div>
+            </div>
+            <p>
+                <strong>Plan:</strong> No dia anterior, recepção separaria prontuários dos 
+                pacientes agendados, deixando-os prontos na sala do profissional.<br><br>
+                <strong>Do:</strong> Testaram por 3 dias.<br><br>
+                <strong>Study:</strong> Tempo de espera caiu para 32 minutos. Médicos relataram 
+                que consultas começavam mais rápido.<br><br>
+                <strong>Act:</strong> Adotar — incorporar à rotina diária.
+            </p>
+        </div>
+
+        <h2>Os resultados após 8 semanas</h2>
+
+        <p>
+            Com três ciclos PDSA relativamente simples, a UBS Vila Esperança conseguiu:
+        </p>
+
+        <ul>
+            <li><strong>Redução de 40% no tempo de espera:</strong> de 52 para 31 minutos</li>
+            <li><strong>Aumento na satisfação dos pacientes:</strong> pesquisa de satisfação subiu de 6.2 para 8.1</li>
+            <li><strong>Melhora no clima da equipe:</strong> menos estresse, mais sensação de controle</li>
+            <li><strong>Zero custo adicional:</strong> todas as mudanças usaram recursos existentes</li>
+        </ul>
+
+        <blockquote>
+            <p>
+                "O mais surpreendente foi perceber que não precisávamos de grandes mudanças. 
+                Pequenos ajustes, testados rapidamente e com dados, fizeram toda a diferença."
+            </p>
+            <cite>— Enfermeira coordenadora, UBS Vila Esperança</cite>
+        </blockquote>
+
+        <h2>Lições para aplicar no seu contexto</h2>
+
+        <p>
+            O caso da UBS Vila Esperança ilustra princípios fundamentais da Ciência da 
+            Melhoria que podem ser aplicados em qualquer contexto de saúde:
+        </p>
+
+        <p>
+            <strong>1. Comece pequeno.</strong> Não tente mudar tudo de uma vez. Teste uma 
+            ideia por vez, em escala pequena (um profissional, um turno, uma semana). Isso 
+            reduz riscos e acelera o aprendizado.
+        </p>
+
+        <p>
+            <strong>2. Meça desde o início.</strong> Sem dados, você não sabe se está 
+            melhorando ou apenas se movendo. Defina uma medida simples e acompanhe-a 
+            consistentemente.
+        </p>
+
+        <p>
+            <strong>3. Aprenda com os "fracassos".</strong> O Ciclo 1 não atingiu a meta, 
+            mas gerou aprendizado valioso. Na Ciência da Melhoria, não existe fracasso — 
+            existe descoberta.
+        </p>
+
+        <p>
+            <strong>4. Envolva a equipe.</strong> As melhores ideias vieram de quem está na 
+            linha de frente. O técnico de enfermagem sugeriu a triagem rápida; a recepcionista 
+            propôs a separação de prontuários.
+        </p>
+
+        <p>
+            <strong>5. Documente tudo.</strong> Cada ciclo PDSA deve ser registrado: o que 
+            foi planejado, o que realmente aconteceu, o que os dados mostraram, o que será 
+            feito a seguir. Essa documentação é conhecimento institucional.
+        </p>
+
+        <div class="callout">
+            <h4 class="callout__title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Atenção
+            </h4>
+            <p>
+                O PDSA não é uma fórmula mágica. É uma disciplina de pensamento. Os resultados 
+                vêm da persistência em testar, medir e adaptar — não de uma única ideia brilhante.
+            </p>
+        </div>
+
+        <h2>Como começar amanhã</h2>
+
+        <p>
+            Se você quer aplicar o PDSA no seu contexto, comece com estas perguntas:
+        </p>
+
+        <ol>
+            <li>Qual é um problema específico que incomoda sua equipe e seus pacientes?</li>
+            <li>Como você pode medir esse problema de forma simples?</li>
+            <li>Qual é uma pequena mudança que você poderia testar na próxima semana?</li>
+            <li>Com quem você pode testar (um profissional? um turno?)?</li>
+            <li>Como você vai saber se funcionou?</li>
+        </ol>
+
+        <p>
+            Responda essas perguntas, teste por uma semana, analise os dados, e decida: 
+            adotar, adaptar ou abandonar. Então, comece o próximo ciclo.
+        </p>
+
+        <p>
+            A melhoria não acontece por acaso. Ela acontece por método. E o PDSA é o método 
+            mais testado e validado que temos para transformar boas intenções em resultados 
+            reais.
+        </p>
+    </article>
+
+    <!-- ARTICLE FOOTER -->
+    <div class="article-footer">
+        <div class="article-footer__tags">
+            <a href="#" class="article-footer__tag">PDSA</a>
+            <a href="#" class="article-footer__tag">Ciência da Melhoria</a>
+            <a href="#" class="article-footer__tag">IHI</a>
+            <a href="#" class="article-footer__tag">Atenção Primária</a>
+            <a href="#" class="article-footer__tag">UBS</a>
+            <a href="#" class="article-footer__tag">Tempo de Espera</a>
+            <a href="#" class="article-footer__tag">SUS</a>
+        </div>
+
+        <!-- AUTHOR BOX -->
+        <div class="author-box">
+            <img src="assets/images/felipe-sa-ferreira.jpg" alt="Dr. Felipe Sá Ferreira" class="author-box__image">
+            <div class="author-box__content">
+                <h4>Dr. Felipe Sá Ferreira</h4>
+                <h5>Fundador & CEO, Aulus Tech</h5>
+                <p>
+                    Médico ginecologista e obstetra, Mestre em Ciências pela FSP/USP e Fellow em 
+                    Ciência da Melhoria pelo IHI. Felipe fundou a Aulus Tech para unir medicina, 
+                    tecnologia e melhoria da qualidade, criando ferramentas que realmente funcionam 
+                    no dia a dia dos profissionais de saúde.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- RELATED -->
+    <section class="related">
+        <div class="container">
+            <div class="related__header">
+                <h2 class="related__title">Artigos relacionados</h2>
+            </div>
+            <div class="related__grid">
+                <a class='related-card related-card--teal' href='artigo-ciencia-melhoria.html'>
+                <div class="related-card__image">
+                    <img src="assets/images/og-ciencia-melhoria.png" alt="Artigo">
+                </div>
+                    <div class="related-card__content">
+                        <p class="related-card__tag">Ciência da Melhoria</p>
+                        <h3 class="related-card__title">Como medir se uma mudança é realmente uma melhoria</h3>
+                    </div>
+                </a>
+                <a class='related-card related-card--ocean' href='artigo-dashboard-indicadores.html'>
+                <div class="related-card__image">
+                    <img src="assets/images/og-dashboard-indicadores.png" alt="Artigo">
+                </div>
+                    <div class="related-card__content">
+                        <p class="related-card__tag">Gestão em Saúde</p>
+                        <h3 class="related-card__title">Dashboard de indicadores: o que realmente importa medir</h3>
+                    </div>
+                </a>
+                <a class='related-card related-card--mint' href='artigo-ishikawa.html'>
+                <div class="related-card__image">
+                    <img src="assets/images/og-ishikawa.png" alt="Artigo">
+                </div>
+                    <div class="related-card__content">
+                        <p class="related-card__tag">Ciência da Melhoria</p>
+                        <h3 class="related-card__title">Diagrama de Ishikawa: encontrando a raiz do problema</h3>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+        <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <div class="footer__logo">
+                        <img src="assets/images/logo-icon-nobg.png" alt="Aulus Tech">
+                        <span>aulustech</span>
+                    </div>
+                    <p>Tecnologia que amplifica a capacidade humana de cuidar.</p>
+                </div>
+                <div class="footer__column">
+                    <h4>Produtos</h4>
+                    <ul>
+                        <li><a href='produtos.html#sonia'>SonIA</a></li>
+                        <li><a href='produtos.html#melhoria360'>Melhoria360</a></li>
+                        <li><a href='produtos.html#nina'>Nina</a></li>
+                    </ul>
+                </div>
+                <div class="footer__column">
+                    <h4>Empresa</h4>
+                    <ul>
+                        <li><a href='sobre.html'>Sobre Nós</a></li>
+                        <li><a href='index.html#como-trabalhamos'>Como Trabalhamos</a></li>
+                        <li><a href='artigos.html'>Artigos</a></li>
+                        <li><a href='index.html#contato'>Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer__column">
+                    <h4>Redes</h4>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/company/aulustech/" target="_blank">LinkedIn</a></li>
+                        <li><a href="https://www.instagram.com/aulusneto/" target="_blank">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <span>© 2025 Aulus Tech. Todos os direitos reservados.</span>
+                <span>CNPJ: 64.120.480/0001-07</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    function toggleMenu(){document.querySelector('.nav__hamburger').classList.toggle('active');document.getElementById('mobileMenu').classList.toggle('active');document.body.classList.toggle('menu-open');}
+    function shareWA(e){e.preventDefault();window.open('https://wa.me/?text='+encodeURIComponent('PDSA na pratica reduzindo tempo de espera em UBS'+String.fromCharCode(10,10)+'https://aulustech.com.br/artigo-pdsa-ubs.html'),'_blank');}
+    function shareLI(e){e.preventDefault();window.open('https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent('https://aulustech.com.br/artigo-pdsa-ubs.html'),'_blank');}
+    function shareTW(e){e.preventDefault();window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent('PDSA na pratica reduzindo tempo de espera em UBS')+'&url='+encodeURIComponent('https://aulustech.com.br/artigo-pdsa-ubs.html'),'_blank');}
+    function copyURL(b){navigator.clipboard.writeText('https://aulustech.com.br/artigo-pdsa-ubs.html').then(()=>{b.classList.add('copied');b.querySelector('span').textContent='Copiado!';setTimeout(()=>{b.classList.remove('copied');b.querySelector('span').textContent='Copiar';},2000);});}
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
