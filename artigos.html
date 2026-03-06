@@ -1,17 +1,27 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog | Aulus Tech - Insights sobre Saúde e Inovação</title>
-    <meta name="description" content="Artigos sobre ciência da melhoria, inteligência artificial em saúde, gestão clínica e inovação. Conteúdo para profissionais de saúde.">
+    <meta name="description"
+        content="Artigos sobre ciência da melhoria, inteligência artificial em saúde, gestão clínica e inovação. Conteúdo para profissionais de saúde.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
     <style>
         /* RESET & BASE */
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         :root {
             --color-teal: #2BB3A7;
             --color-ocean: #1B7EA6;
@@ -38,34 +48,116 @@
             --radius-xl: 24px;
             --radius-full: 100px;
         }
-        
-        html { scroll-behavior: smooth; }
-        body { font-family: var(--font-body); color: var(--color-gray-700); line-height: 1.6; background: var(--color-white); }
-        a { text-decoration: none; color: inherit; }
-        ul { list-style: none; }
-        img { max-width: 100%; height: auto; }
-        
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-        
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-gray-700);
+            line-height: 1.6;
+            background: var(--color-white);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
         /* NAV */
-                .nav { background: var(--color-navy); position: sticky; top: 0; z-index: 100; }
-        .nav__container { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-        .nav__logo { display: flex; align-items: center; gap: 10px; }
-        .nav__logo img { height: 32px; }
-        .nav__brand { font-family: 'JetBrains Mono', monospace; font-size: 18px; color: white; font-weight: 400; }
-        .nav__brand strong { font-weight: 700; }
-        .nav__links { display: flex; align-items: center; gap: 32px; list-style: none; margin: 0; padding: 0; }
-        .nav__link { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.8); transition: color 0.2s; }
-        .nav__link:hover { color: var(--color-mint); }
-        .nav__cta { background: var(--color-teal); color: white; padding: 8px 20px; border-radius: var(--radius-full); font-weight: 600; font-size: 14px; transition: all 0.2s; }
-        .nav__cta:hover { background: var(--color-mint); color: var(--color-navy); }
-        
+        .nav {
+            background: var(--color-navy);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav__container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+        }
+
+        .nav__logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav__logo img {
+            height: 32px;
+        }
+
+        .nav__brand {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 18px;
+            color: white;
+            font-weight: 400;
+        }
+
+        .nav__brand strong {
+            font-weight: 700;
+        }
+
+        .nav__links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav__link {
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+            transition: color 0.2s;
+        }
+
+        .nav__link:hover {
+            color: var(--color-mint);
+        }
+
+        .nav__cta {
+            background: var(--color-teal);
+            color: white;
+            padding: 8px 20px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .nav__cta:hover {
+            background: var(--color-mint);
+            color: var(--color-navy);
+        }
+
         /* HERO BLOG */
         .hero-blog {
             padding: 160px 0 80px;
             background: linear-gradient(180deg, var(--color-gray-50) 0%, var(--color-white) 100%);
             text-align: center;
         }
+
         .hero-blog__label {
             display: inline-block;
             font-size: 12px;
@@ -75,6 +167,7 @@
             letter-spacing: 1.5px;
             margin-bottom: 16px;
         }
+
         .hero-blog__title {
             font-family: var(--font-display);
             font-size: 48px;
@@ -83,6 +176,7 @@
             line-height: 1.15;
             margin-bottom: 20px;
         }
+
         .hero-blog__subtitle {
             font-size: 18px;
             color: var(--color-gray-500);
@@ -90,18 +184,20 @@
             margin: 0 auto;
             line-height: 1.7;
         }
-        
+
         /* CATEGORIAS */
         .categorias {
             padding: 40px 0;
             border-bottom: 1px solid var(--color-gray-100);
         }
+
         .categorias__list {
             display: flex;
             justify-content: center;
             gap: 12px;
             flex-wrap: wrap;
         }
+
         .categoria-btn {
             padding: 10px 20px;
             background: var(--color-white);
@@ -113,22 +209,26 @@
             cursor: pointer;
             transition: all 0.2s;
         }
-        .categoria-btn:hover, .categoria-btn.active {
+
+        .categoria-btn:hover,
+        .categoria-btn.active {
             background: var(--color-teal);
             border-color: var(--color-teal);
             color: white;
         }
-        
+
         /* ARTIGO DESTAQUE */
         .artigo-destaque {
             padding: 80px 0;
         }
+
         .artigo-destaque__container {
             display: grid;
             grid-template-columns: 1.2fr 1fr;
             gap: 64px;
             align-items: center;
         }
+
         .artigo-destaque__image {
             aspect-ratio: 4/3;
             border-radius: var(--radius-xl);
@@ -136,12 +236,14 @@
             position: relative;
             background: linear-gradient(135deg, #f8fafb 0%, #e8f4f3 100%);
         }
+
         .artigo-destaque__image svg {
             width: 180px;
             height: 180px;
             color: white;
             opacity: 0.9;
         }
+
         .artigo-destaque__badge {
             position: absolute;
             top: 20px;
@@ -155,9 +257,11 @@
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
+
         .artigo-destaque__content {
             padding: 20px 0;
         }
+
         .artigo-destaque__tag {
             font-size: 12px;
             font-weight: 600;
@@ -166,6 +270,7 @@
             letter-spacing: 1px;
             margin-bottom: 12px;
         }
+
         .artigo-destaque__title {
             font-family: var(--font-display);
             font-size: 32px;
@@ -174,38 +279,45 @@
             line-height: 1.3;
             margin-bottom: 16px;
         }
+
         .artigo-destaque__excerpt {
             font-size: 16px;
             color: var(--color-gray-600);
             line-height: 1.7;
             margin-bottom: 24px;
         }
+
         .artigo-destaque__meta {
             display: flex;
             align-items: center;
             gap: 16px;
             margin-bottom: 24px;
         }
+
         .artigo-destaque__author {
             display: flex;
             align-items: center;
             gap: 10px;
         }
+
         .artigo-destaque__author-img {
             width: 40px;
             height: 40px;
             border-radius: 50%;
             object-fit: cover;
         }
+
         .artigo-destaque__author-info h5 {
             font-size: 13px;
             font-weight: 600;
             color: var(--color-gray-900);
         }
+
         .artigo-destaque__author-info span {
             font-size: 12px;
             color: var(--color-gray-500);
         }
+
         .artigo-destaque__link {
             display: inline-flex;
             align-items: center;
@@ -215,39 +327,56 @@
             font-size: 14px;
             transition: gap 0.2s;
         }
+
         .artigo-destaque__link:hover {
             gap: 12px;
         }
+
         .artigo-destaque__link svg {
             width: 16px;
             height: 16px;
         }
-        
-                .artigo-destaque__image img { width: 100%; height: 100%; object-fit: cover; }
-        
-                .artigo-destaque__image img { width: 100%; height: 100%; object-fit: cover; }
-        
+
+        .artigo-destaque__image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .artigo-destaque__image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
         /* GRID DE ARTIGOS */
         .artigos {
             padding: 40px 0 100px;
         }
+
         .artigos__grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 32px;
         }
+
         .artigo-card {
-            background: var(--color-white);
-            border: 1px solid var(--color-gray-100);
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
             border-radius: var(--radius-xl);
             overflow: hidden;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
+
         .artigo-card:hover {
             transform: translateY(-4px);
-            box-shadow: var(--shadow-xl);
-            border-color: transparent;
+            box-shadow: 0 16px 32px rgba(43, 179, 167, 0.1);
+            background: rgba(255, 255, 255, 0.6);
+            border-color: rgba(255, 255, 255, 0.8);
         }
+
         .artigo-card__image {
             height: 200px;
             display: flex;
@@ -256,23 +385,37 @@
             position: relative;
             overflow: hidden;
         }
+
         .artigo-card__image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
+
         .artigo-card__image {
             position: relative;
         }
-        
-        .artigo-card--teal .artigo-card__image { background: linear-gradient(135deg, #f8fafb 0%, #e8f4f3 100%); }
-        .artigo-card--ocean .artigo-card__image { background: linear-gradient(135deg, #f0f7fa 0%, #e3eff5 100%); }
-        .artigo-card--mint .artigo-card__image { background: linear-gradient(135deg, #f2faf7 0%, #e5f5ef 100%); }
-        .artigo-card--navy .artigo-card__image { background: linear-gradient(135deg, #f5f7f9 0%, #e8ecf0 100%); }
-        
+
+        .artigo-card--teal .artigo-card__image {
+            background: linear-gradient(135deg, #f8fafb 0%, #e8f4f3 100%);
+        }
+
+        .artigo-card--ocean .artigo-card__image {
+            background: linear-gradient(135deg, #f0f7fa 0%, #e3eff5 100%);
+        }
+
+        .artigo-card--mint .artigo-card__image {
+            background: linear-gradient(135deg, #f2faf7 0%, #e5f5ef 100%);
+        }
+
+        .artigo-card--navy .artigo-card__image {
+            background: linear-gradient(135deg, #f5f7f9 0%, #e8ecf0 100%);
+        }
+
         .artigo-card__content {
             padding: 28px;
         }
+
         .artigo-card__tag {
             font-size: 11px;
             font-weight: 600;
@@ -281,6 +424,7 @@
             letter-spacing: 1px;
             margin-bottom: 10px;
         }
+
         .artigo-card__title {
             font-family: var(--font-display);
             font-size: 18px;
@@ -293,6 +437,7 @@
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
+
         .artigo-card__excerpt {
             font-size: 14px;
             color: var(--color-gray-500);
@@ -303,15 +448,18 @@
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
+
         .artigo-card__footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
+
         .artigo-card__date {
             font-size: 12px;
             color: var(--color-gray-400);
         }
+
         .artigo-card__read {
             font-size: 13px;
             font-weight: 600;
@@ -320,21 +468,24 @@
             align-items: center;
             gap: 4px;
         }
+
         .artigo-card__read svg {
             width: 14px;
             height: 14px;
         }
-        
+
         /* NEWSLETTER */
         .newsletter {
             padding: 80px 0;
             background: var(--color-gray-50);
         }
+
         .newsletter__container {
             max-width: 600px;
             margin: 0 auto;
             text-align: center;
         }
+
         .newsletter__icon {
             width: 72px;
             height: 72px;
@@ -345,11 +496,13 @@
             justify-content: center;
             margin: 0 auto 24px;
         }
+
         .newsletter__icon svg {
             width: 32px;
             height: 32px;
             color: white;
         }
+
         .newsletter__title {
             font-family: var(--font-display);
             font-size: 28px;
@@ -357,28 +510,36 @@
             color: var(--color-gray-900);
             margin-bottom: 12px;
         }
+
         .newsletter__text {
             font-size: 16px;
             color: var(--color-gray-500);
             margin-bottom: 32px;
         }
+
         .newsletter__form {
             display: flex;
             gap: 12px;
         }
+
         .newsletter__input {
             flex: 1;
             padding: 14px 20px;
-            border: 1px solid var(--color-gray-200);
+            border: 1px solid rgba(255, 255, 255, 0.6);
             border-radius: var(--radius-md);
             font-size: 14px;
-            background: var(--color-white);
-            transition: border-color 0.2s;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
+
         .newsletter__input:focus {
             outline: none;
             border-color: var(--color-teal);
+            background: rgba(255, 255, 255, 0.8);
         }
+
         .newsletter__btn {
             padding: 14px 28px;
             background: var(--color-teal);
@@ -390,445 +551,801 @@
             cursor: pointer;
             transition: all 0.2s;
         }
+
         .newsletter__btn:hover {
             background: var(--color-ocean);
             transform: translateY(-2px);
         }
-        
+
         /* FOOTER */
-        .footer { background: var(--color-gray-900); color: var(--color-gray-400); padding: 40px 0 20px; }
-        .footer__grid { display: grid; grid-template-columns: 1.618fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
-        .footer__brand p { margin-top: 12px; font-size: 13px; max-width: 240px; }
-        .footer__logo { display: flex; align-items: center; gap: 8px; color: white; font-family: var(--font-display); font-weight: 700; }
-        .footer__logo img { height: 28px; filter: brightness(0) invert(1); }
-        .footer__column h4 { color: white; font-weight: 600; font-size: 14px; margin-bottom: 16px; }
-        .footer__column ul { list-style: none; margin: 0; padding: 0; }
-        .footer__column ul li { margin-bottom: 8px; }
-        .footer__column ul li a { font-size: 13px; transition: color 0.2s; }
-        .footer__column ul li a:hover { color: var(--color-teal); }
-        .footer__bottom { padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: space-between; font-size: 12px; }
-        
+        .footer {
+            background: var(--color-gray-900);
+            color: var(--color-gray-400);
+            padding: 40px 0 20px;
+        }
+
+        .footer__grid {
+            display: grid;
+            grid-template-columns: 1.618fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer__brand p {
+            margin-top: 12px;
+            font-size: 13px;
+            max-width: 240px;
+        }
+
+        .footer__logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            font-family: var(--font-display);
+            font-weight: 700;
+        }
+
+        .footer__logo img {
+            height: 28px;
+            filter: brightness(0) invert(1);
+        }
+
+        .footer__column h4 {
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .footer__column ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .footer__column ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer__column ul li a {
+            font-size: 13px;
+            transition: color 0.2s;
+        }
+
+        .footer__column ul li a:hover {
+            color: var(--color-teal);
+        }
+
+        .footer__bottom {
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+
         /* ANIMATIONS */
-        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
-        .fade-in.visible { opacity: 1; transform: translateY(0); }
-        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         /* RESPONSIVE */
         @media (max-width: 1024px) {
-            .artigo-destaque__container { grid-template-columns: 1fr; gap: 40px; }
-            .artigos__grid { grid-template-columns: repeat(2, 1fr); }
-            .footer__grid { grid-template-columns: 1fr 1fr; }
+            .artigo-destaque__container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .artigos__grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer__grid {
+                grid-template-columns: 1fr 1fr;
+            }
         }
+
         @media (max-width: 768px) {
-            .nav__links { display: none; }
-            .hero-blog__title { font-size: 32px; }
-            .artigo-destaque__title { font-size: 24px; }
-            .artigos__grid { grid-template-columns: 1fr; }
-            .newsletter__form { flex-direction: column; }
-            .footer__grid { grid-template-columns: 1fr; text-align: center; }
+            .nav__links {
+                display: none;
+            }
+
+            .hero-blog__title {
+                font-size: 32px;
+            }
+
+            .artigo-destaque__title {
+                font-size: 24px;
+            }
+
+            .artigos__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter__form {
+                flex-direction: column;
+            }
+
+            .footer__grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
         }
-    
+
         /* MOBILE MENU */
-        .nav__hamburger { display: none; flex-direction: column; justify-content: center; align-items: center; width: 44px; height: 44px; background: transparent; border: none; cursor: pointer; z-index: 1001; gap: 5px; }
-        .nav__hamburger span { display: block; width: 24px; height: 2.5px; background: white; border-radius: 2px; transition: all 0.3s ease; }
-        .nav__hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-        .nav__hamburger.active span:nth-child(2) { opacity: 0; }
-        .nav__hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-        .nav__mobile-menu { display: none; position: fixed; top: 70px; left: 0; right: 0; bottom: 0; background: var(--color-navy); z-index: 999; padding: 24px; flex-direction: column; gap: 8px; }
-        .nav__mobile-menu.active { display: flex; }
-        .nav__mobile-menu a { display: block; padding: 16px 20px; font-size: 18px; font-weight: 500; color: rgba(255,255,255,0.9); border-radius: 10px; text-decoration: none; }
-        .nav__mobile-menu a:hover { background: rgba(255,255,255,0.1); }
-        body.menu-open { overflow: hidden; }
-        
-        @media (max-width: 768px) {
-            .nav__hamburger { display: flex; }
-            .nav__links { display: none; }
-            .nav__cta { display: none; }
-            section { padding: 40px 0; }
-            .hero { padding: 100px 0 40px; }
-            .article-header { padding: 90px 0 30px; }
-            .article-content { padding: 0 16px 40px; }
-            .footer { padding: 32px 0 16px; }
-            .footer__grid { gap: 24px; }
+        .nav__hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 44px;
+            height: 44px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 1001;
+            gap: 5px;
         }
-    
+
+        .nav__hamburger span {
+            display: block;
+            width: 24px;
+            height: 2.5px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .nav__hamburger.active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .nav__hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav__hamburger.active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        .nav__mobile-menu {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--color-navy);
+            z-index: 999;
+            padding: 24px;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav__mobile-menu.active {
+            display: flex;
+        }
+
+        .nav__mobile-menu a {
+            display: block;
+            padding: 16px 20px;
+            font-size: 18px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            text-decoration: none;
+        }
+
+        .nav__mobile-menu a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .nav__hamburger {
+                display: flex;
+            }
+
+            .nav__links {
+                display: none;
+            }
+
+            .nav__cta {
+                display: none;
+            }
+
+            section {
+                padding: 40px 0;
+            }
+
+            .hero {
+                padding: 100px 0 40px;
+            }
+
+            .article-header {
+                padding: 90px 0 30px;
+            }
+
+            .article-content {
+                padding: 0 16px 40px;
+            }
+
+            .footer {
+                padding: 32px 0 16px;
+            }
+
+            .footer__grid {
+                gap: 24px;
+            }
+        }
+
         /* === HAMBURGER FIX - OVERRIDE FINAL === */
-        .nav__hamburger { 
-            display: none !important; 
-            flex-direction: column !important; 
-            justify-content: center !important; 
-            align-items: center !important; 
-            width: 40px !important; 
-            height: 40px !important; 
-            background: transparent !important; 
-            border: none !important; 
-            cursor: pointer !important; 
-            z-index: 1001 !important; 
-            gap: 5px !important; 
+        .nav__hamburger {
+            display: none !important;
+            flex-direction: column !important;
+            justify-content: center !important;
+            align-items: center !important;
+            width: 40px !important;
+            height: 40px !important;
+            background: transparent !important;
+            border: none !important;
+            cursor: pointer !important;
+            z-index: 1001 !important;
+            gap: 5px !important;
             padding: 0 !important;
         }
-        .nav__hamburger span { 
-            display: block !important; 
-            width: 22px !important; 
-            height: 2px !important; 
-            background: white !important; 
-            border-radius: 2px !important; 
-            transition: all 0.3s ease !important; 
+
+        .nav__hamburger span {
+            display: block !important;
+            width: 22px !important;
+            height: 2px !important;
+            background: white !important;
+            border-radius: 2px !important;
+            transition: all 0.3s ease !important;
         }
-        .nav__hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg) !important; }
-        .nav__hamburger.active span:nth-child(2) { opacity: 0 !important; }
-        .nav__hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg) !important; }
+
+        .nav__hamburger.active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg) !important;
+        }
+
+        .nav__hamburger.active span:nth-child(2) {
+            opacity: 0 !important;
+        }
+
+        .nav__hamburger.active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg) !important;
+        }
+
         @media (max-width: 768px) {
-            .nav__hamburger { display: flex !important; }
+            .nav__hamburger {
+                display: flex !important;
+            }
         }
-    
+
         /* === FOOTER COMPACTO === */
-        .footer { padding: 20px 0 12px !important; }
-        .footer__grid { gap: 24px !important; margin-bottom: 20px !important; }
-        .footer__brand p { margin-top: 8px !important; font-size: 12px !important; }
-        .footer__logo img { height: 24px !important; }
-        .footer__column h4 { font-size: 13px !important; margin-bottom: 8px !important; }
-        .footer__column ul li { margin-bottom: 4px !important; }
-        .footer__column ul li a { font-size: 12px !important; }
-        .footer__bottom { padding-top: 12px !important; font-size: 11px !important; }
-        @media (max-width: 768px) {
-            .footer { padding: 16px 0 10px !important; }
-            .footer__grid { gap: 16px !important; margin-bottom: 16px !important; }
-            .footer__bottom { gap: 8px !important; }
+        .footer {
+            padding: 20px 0 12px !important;
         }
-    
+
+        .footer__grid {
+            gap: 24px !important;
+            margin-bottom: 20px !important;
+        }
+
+        .footer__brand p {
+            margin-top: 8px !important;
+            font-size: 12px !important;
+        }
+
+        .footer__logo img {
+            height: 24px !important;
+        }
+
+        .footer__column h4 {
+            font-size: 13px !important;
+            margin-bottom: 8px !important;
+        }
+
+        .footer__column ul li {
+            margin-bottom: 4px !important;
+        }
+
+        .footer__column ul li a {
+            font-size: 12px !important;
+        }
+
+        .footer__bottom {
+            padding-top: 12px !important;
+            font-size: 11px !important;
+        }
+
+        @media (max-width: 768px) {
+            .footer {
+                padding: 16px 0 10px !important;
+            }
+
+            .footer__grid {
+                gap: 16px !important;
+                margin-bottom: 16px !important;
+            }
+
+            .footer__bottom {
+                gap: 8px !important;
+            }
+        }
+
         /* === FOOTER ALINHAMENTO MOBILE === */
         @media (max-width: 768px) {
-            .footer__brand { display: flex; flex-direction: column; align-items: center; }
-            .footer__brand p { max-width: none !important; text-align: center !important; }
-            .footer__logo { justify-content: center !important; }
+            .footer__brand {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer__brand p {
+                max-width: none !important;
+                text-align: center !important;
+            }
+
+            .footer__logo {
+                justify-content: center !important;
+            }
         }
-    
+
         /* === FOOTER PROPORÇÃO ÁUREA === */
-        .footer { padding: 21px 0 13px !important; }
-        .footer__grid { gap: 21px !important; margin-bottom: 21px !important; }
-        .footer__brand p { margin-top: 8px !important; font-size: 13px !important; line-height: 1.618 !important; }
-        .footer__logo { gap: 8px !important; }
-        .footer__logo img { height: 21px !important; }
-        .footer__logo span { font-size: 16px !important; }
-        .footer__column h4 { font-size: 14px !important; margin-bottom: 13px !important; line-height: 1.618 !important; }
-        .footer__column ul li { margin-bottom: 5px !important; }
-        .footer__column ul li a { font-size: 13px !important; line-height: 1.618 !important; }
-        .footer__bottom { padding-top: 13px !important; font-size: 11px !important; }
+        .footer {
+            padding: 21px 0 13px !important;
+        }
+
+        .footer__grid {
+            gap: 21px !important;
+            margin-bottom: 21px !important;
+        }
+
+        .footer__brand p {
+            margin-top: 8px !important;
+            font-size: 13px !important;
+            line-height: 1.618 !important;
+        }
+
+        .footer__logo {
+            gap: 8px !important;
+        }
+
+        .footer__logo img {
+            height: 21px !important;
+        }
+
+        .footer__logo span {
+            font-size: 16px !important;
+        }
+
+        .footer__column h4 {
+            font-size: 14px !important;
+            margin-bottom: 13px !important;
+            line-height: 1.618 !important;
+        }
+
+        .footer__column ul li {
+            margin-bottom: 5px !important;
+        }
+
+        .footer__column ul li a {
+            font-size: 13px !important;
+            line-height: 1.618 !important;
+        }
+
+        .footer__bottom {
+            padding-top: 13px !important;
+            font-size: 11px !important;
+        }
+
         @media (max-width: 768px) {
-            .footer { padding: 21px 13px 13px !important; }
-            .footer__grid { gap: 21px !important; margin-bottom: 13px !important; }
-            .footer__column h4 { margin-bottom: 8px !important; }
-            .footer__bottom { gap: 8px !important; }
+            .footer {
+                padding: 21px 13px 13px !important;
+            }
+
+            .footer__grid {
+                gap: 21px !important;
+                margin-bottom: 13px !important;
+            }
+
+            .footer__column h4 {
+                margin-bottom: 8px !important;
+            }
+
+            .footer__bottom {
+                gap: 8px !important;
+            }
         }
     </style>
     <link rel="stylesheet" href="assets/css/mobile-fix.css">
 </head>
-<body>
-    <!-- NAV -->
-        <nav class="nav">
-        <div class="container nav__container">
-            <a class='nav__logo' href='index.html'>
-                <img src="assets/images/logo-icon-nobg.png" alt="Aulus Tech">
-                <span class="nav__brand"><strong>aulus</strong>tech</span>
-            </a>
-            <ul class="nav__links">
-                <li><a class='nav__link' href='index.html#como-trabalhamos'>Como Trabalhamos</a></li>
-                <li><a class='nav__link' href='produtos.html'>Produtos</a></li>
-                <li><a class='nav__link' href='sobre.html'>Sobre</a></li>
-                <li><a class='nav__link' href='index.html#dados'>Dados</a></li>
-                <li><a class='nav__link' href='artigos.html'>Artigos</a></li>
-                <li><a class='nav__cta' href='index.html#contato'>Contato</a></li>
-            </ul>
-                        <button class="nav__hamburger" onclick="toggleMenu()" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-        <div class="nav__mobile-menu" id="mobileMenu">
-            <a href='index.html'>Início</a>
-            <a href='sobre.html'>Sobre</a>
-            <a href='produtos.html'>Produtos</a>
-            <a href='artigos.html'>Artigos</a>
-            <a href='index.html#contato'>Contato</a>
-        </div>
-    </nav>
 
-    <!-- HERO -->
-    <section class="hero-blog">
-        <div class="container">
-            <p class="hero-blog__label fade-in">Artigos</p>
-            <h1 class="hero-blog__title fade-in">Insights sobre Saúde e Inovação</h1>
-            <p class="hero-blog__subtitle fade-in">
-                Reflexões, pesquisas e casos práticos sobre ciência da melhoria, 
-                gestão em saúde e o futuro da medicina.
-            </p>
-        </div>
-    </section>
+<!-- NAV -->
+<nav class="nav"
+    style="background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100;">
+    <div class="container nav__container">
+        <a class='nav__logo' href='index.html'>
+            <img src="assets/images/logo-icon-nobg.png" alt="Aulus Tech">
+            <span class="nav__brand"
+                style="color: var(--color-navy); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.5px;">aulustech</span>
+        </a>
+        <ul class="nav__links">
+            <li><a class='nav__link' href='index.html#como-trabalhamos' style="color: var(--color-gray-600);">Como
+                    Trabalhamos</a></li>
+            <li><a class='nav__link' href='produtos.html' style="color: var(--color-gray-600);">Produtos</a></li>
+            <li><a class='nav__link' href='sobre.html' style="color: var(--color-gray-600);">Sobre</a></li>
+            <li><a class='nav__link' href='index.html#dados' style="color: var(--color-gray-600);">Dados</a></li>
+            <li><a class='nav__link nav__link--active' href='artigos.html'
+                    style="color: var(--color-navy); font-weight: 600;">Artigos</a></li>
+            <li><a href='index.html#contato' class="btn"
+                    style="background: linear-gradient(135deg, var(--color-teal) 0%, var(--color-ocean) 100%); color: white; padding: 10px 24px; border-radius: 100px; font-weight: 600; font-size: 14px;">Contato</a>
+            </li>
+        </ul>
+        <button class="nav__hamburger" onclick="toggleMenu()" aria-label="Menu"
+            style="background: var(--color-navy); width: 44px; height: 44px; border-radius: 10px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; border: none; cursor: pointer; z-index: 1001;">
+            <span
+                style="display: block; width: 24px; height: 2px; background: white; border-radius: 2px; transition: all 0.3s ease;"></span>
+            <span
+                style="display: block; width: 24px; height: 2px; background: white; border-radius: 2px; transition: all 0.3s ease;"></span>
+            <span
+                style="display: block; width: 24px; height: 2px; background: white; border-radius: 2px; transition: all 0.3s ease;"></span>
+        </button>
+    </div>
+    <div class="nav__mobile-menu" id="mobileMenu"
+        style="background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
+        <a href='index.html' style="color: var(--color-navy);">Início</a>
+        <a href='sobre.html' style="color: var(--color-navy);">Sobre</a>
+        <a href='produtos.html' style="color: var(--color-navy);">Produtos</a>
+        <a href='artigos.html' style="color: var(--color-navy); font-weight: 700;">Artigos</a>
+        <a href='index.html#contato' style="color: var(--color-navy);">Contato</a>
+    </div>
+</nav>
 
-    <!-- CATEGORIAS -->
-    <section class="categorias">
-        <div class="container">
-            <div class="categorias__list">
-                <button class="categoria-btn active">Todos</button>
-                <button class="categoria-btn">Ciência da Melhoria</button>
-                <button class="categoria-btn">Gestão em Saúde</button>
-                <button class="categoria-btn">Saúde da Mulher</button>
-                <button class="categoria-btn">Inteligência Artificial</button>
-                <button class="categoria-btn">Casos Práticos</button>
+<!-- HERO -->
+<section class="hero-blog">
+    <div class="container">
+        <p class="hero-blog__label fade-in">Artigos</p>
+        <h1 class="hero-blog__title fade-in">Insights sobre Saúde e Inovação</h1>
+        <p class="hero-blog__subtitle fade-in">
+            Reflexões, pesquisas e casos práticos sobre ciência da melhoria,
+            gestão em saúde e o futuro da medicina.
+        </p>
+    </div>
+</section>
+
+<!-- CATEGORIAS -->
+<section class="categorias">
+    <div class="container">
+        <div class="categorias__list">
+            <button class="categoria-btn active">Todos</button>
+            <button class="categoria-btn">Ciência da Melhoria</button>
+            <button class="categoria-btn">Gestão em Saúde</button>
+            <button class="categoria-btn">Saúde da Mulher</button>
+            <button class="categoria-btn">Inteligência Artificial</button>
+            <button class="categoria-btn">Casos Práticos</button>
+        </div>
+    </div>
+</section>
+
+<!-- ARTIGO DESTAQUE -->
+<section class="artigo-destaque">
+    <div class="container">
+        <div class="artigo-destaque__container fade-in">
+            <div class="artigo-destaque__image">
+                <span class="artigo-destaque__badge">Em destaque</span>
+                <img src="assets/images/og-ciencia-melhoria.png" alt="Ciência da Melhoria"
+                    style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
             </div>
-        </div>
-    </section>
-
-    <!-- ARTIGO DESTAQUE -->
-    <section class="artigo-destaque">
-        <div class="container">
-            <div class="artigo-destaque__container fade-in">
-                <div class="artigo-destaque__image">
-                    <span class="artigo-destaque__badge">Em destaque</span>
-                    <img src="assets/images/og-ciencia-melhoria.png" alt="Ciência da Melhoria" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
-                </div>
-                <div class="artigo-destaque__content">
-                    <p class="artigo-destaque__tag">Ciência da Melhoria</p>
-                    <h2 class="artigo-destaque__title">Como medir se uma mudança é realmente uma melhoria</h2>
-                    <p class="artigo-destaque__excerpt">
-                        Introdução ao pensamento estatístico na melhoria da qualidade em saúde. 
-                        Aprenda a usar run charts e entenda quando os números contam a história real 
-                        das suas intervenções.
-                    </p>
-                    <div class="artigo-destaque__meta">
-                        <div class="artigo-destaque__author">
-                            <img src="assets/images/felipe-sa-ferreira.jpg" alt="Felipe Sá Ferreira" class="artigo-destaque__author-img">
-                            <div class="artigo-destaque__author-info">
-                                <h5>Dr. Felipe Sá Ferreira</h5>
-                                <span>12 min de leitura</span>
-                            </div>
-                        </div>
-                    </div>
-                    <a class='artigo-destaque__link' href='artigo-ciencia-melhoria.html'>
-                        Ler artigo completo
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-        <!-- GRID DE ARTIGOS -->
-    <section class="artigos">
-        <div class="container">
-            <div class="artigos__grid">
-                <!-- Artigo 1 -->
-                <article class="artigo-card artigo-card--ocean fade-in">
-                    <a href='artigo-consultorio-futuro.html'>
-                        <div class="artigo-card__image">
-                            <img src="assets/images/og-consultorio-futuro.png" alt="O consultório do futuro">
-                        </div>
-                    </a>
-                    <div class="artigo-card__content">
-                        <p class="artigo-card__tag">Gestão em Saúde</p>
-                        <h3 class="artigo-card__title">O consultório do futuro: menos burocracia, mais cuidado</h3>
-                        <p class="artigo-card__excerpt">Como a automação inteligente está devolvendo tempo aos profissionais de saúde para o que realmente importa.</p>
-                        <div class="artigo-card__footer">
-                            <span class="artigo-card__date">20 Dez 2025</span>
-                            <span class="artigo-card__read">8 min <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Artigo 2 -->
-                <article class="artigo-card artigo-card--mint fade-in">
-                    <a href='artigo-prenatal-digital.html'>
-                        <div class="artigo-card__image">
-                            <img src="assets/images/og-prenatal-digital.png" alt="Pré-natal digital">
-                        </div>
-                    </a>
-                    <div class="artigo-card__content">
-                        <p class="artigo-card__tag">Saúde da Mulher</p>
-                        <h3 class="artigo-card__title">Pré-natal digital: como a tecnologia pode salvar vidas</h3>
-                        <p class="artigo-card__excerpt">O potencial da digitalização do acompanhamento gestacional para reduzir mortalidade materna no Brasil.</p>
-                        <div class="artigo-card__footer">
-                            <span class="artigo-card__date">15 Dez 2025</span>
-                            <span class="artigo-card__read">10 min <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Artigo 3 -->
-                <article class="artigo-card artigo-card--navy fade-in">
-                    <a href='artigo-ia-medicina.html'>
-                        <div class="artigo-card__image">
-                            <img src="assets/images/og-ia-medicina.png" alt="IA na Medicina">
-                        </div>
-                    </a>
-                    <div class="artigo-card__content">
-                        <p class="artigo-card__tag">Inteligência Artificial</p>
-                        <h3 class="artigo-card__title">IA na medicina: assistente ou substituto?</h3>
-                        <p class="artigo-card__excerpt">Uma reflexão sobre os limites éticos e práticos da inteligência artificial no cuidado em saúde.</p>
-                        <div class="artigo-card__footer">
-                            <span class="artigo-card__date">10 Dez 2025</span>
-                            <span class="artigo-card__read">12 min <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Artigo 4 -->
-                <article class="artigo-card artigo-card--teal fade-in">
-                    <a href='artigo-pdsa-ubs.html'>
-                        <div class="artigo-card__image">
-                            <img src="assets/images/og-pdsa-ubs.png" alt="PDSA na prática">
-                        </div>
-                    </a>
-                    <div class="artigo-card__content">
-                        <p class="artigo-card__tag">Casos Práticos</p>
-                        <h3 class="artigo-card__title">PDSA na prática: reduzindo tempo de espera em UBS</h3>
-                        <p class="artigo-card__excerpt">Como uma equipe usou ciclos de melhoria para reduzir em 40% o tempo de espera dos pacientes.</p>
-                        <div class="artigo-card__footer">
-                            <span class="artigo-card__date">5 Dez 2025</span>
-                            <span class="artigo-card__read">7 min <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Artigo 5 -->
-                <article class="artigo-card artigo-card--ocean fade-in">
-                    <a href='artigo-dashboard-indicadores.html'>
-                        <div class="artigo-card__image">
-                            <img src="assets/images/og-dashboard-indicadores.png" alt="Dashboard de indicadores">
-                        </div>
-                    </a>
-                    <div class="artigo-card__content">
-                        <p class="artigo-card__tag">Gestão em Saúde</p>
-                        <h3 class="artigo-card__title">Dashboard de indicadores: o que realmente importa medir</h3>
-                        <p class="artigo-card__excerpt">Guia prático para construir painéis de indicadores que geram ação, não apenas informação.</p>
-                        <div class="artigo-card__footer">
-                            <span class="artigo-card__date">1 Dez 2025</span>
-                            <span class="artigo-card__read">9 min <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Artigo 6 -->
-                <article class="artigo-card artigo-card--mint fade-in">
-                    <a href='artigo-ishikawa.html'>
-                        <div class="artigo-card__image">
-                            <img src="assets/images/og-ishikawa.png" alt="Diagrama de Ishikawa">
-                        </div>
-                    </a>
-                    <div class="artigo-card__content">
-                        <p class="artigo-card__tag">Ciência da Melhoria</p>
-                        <h3 class="artigo-card__title">Diagrama de Ishikawa: encontrando a raiz do problema</h3>
-                        <p class="artigo-card__excerpt">Ferramenta clássica da qualidade aplicada ao contexto da saúde com exemplos práticos.</p>
-                        <div class="artigo-card__footer">
-                            <span class="artigo-card__date">28 Nov 2025</span>
-                            <span class="artigo-card__read">6 min <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></span>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-<!-- NEWSLETTER -->
-    <section class="newsletter">
-        <div class="container">
-            <div class="newsletter__container fade-in">
-                <div class="newsletter__icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                        <polyline points="22,6 12,13 2,6"/>
-                    </svg>
-                </div>
-                <h2 class="newsletter__title">Receba novos artigos por email</h2>
-                <p class="newsletter__text">
-                    Insights semanais sobre ciência da melhoria, inovação em saúde e 
-                    novidades da Aulus Tech direto na sua caixa de entrada.
+            <div class="artigo-destaque__content">
+                <p class="artigo-destaque__tag">Ciência da Melhoria</p>
+                <h2 class="artigo-destaque__title">Como medir se uma mudança é realmente uma melhoria</h2>
+                <p class="artigo-destaque__excerpt">
+                    Introdução ao pensamento estatístico na melhoria da qualidade em saúde.
+                    Aprenda a usar run charts e entenda quando os números contam a história real
+                    das suas intervenções.
                 </p>
-                <form class="newsletter__form">
-                    <input type="email" class="newsletter__input" placeholder="Seu melhor e-mail" required>
-                    <button type="submit" class="newsletter__btn">Inscrever</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-        <footer class="footer">
-        <div class="container">
-            <div class="footer__grid">
-                <div class="footer__brand">
-                    <div class="footer__logo">
-                        <img src="assets/images/logo-icon-nobg.png" alt="Aulus Tech">
-                        <span>aulustech</span>
+                <div class="artigo-destaque__meta">
+                    <div class="artigo-destaque__author">
+                        <img src="assets/images/felipe-sa-ferreira.jpg" alt="Felipe Sá Ferreira"
+                            class="artigo-destaque__author-img">
+                        <div class="artigo-destaque__author-info">
+                            <h5>Dr. Felipe Sá Ferreira</h5>
+                            <span>12 min de leitura</span>
+                        </div>
                     </div>
-                    <p>Tecnologia que amplifica a capacidade humana de cuidar.</p>
                 </div>
-                <div class="footer__column">
-                    <h4>Produtos</h4>
-                    <ul>
-                        <li><a href='produtos.html#sonia'>SonIA</a></li>
-                        <li><a href='produtos.html#melhoria360'>Melhoria360</a></li>
-                        <li><a href='produtos.html#nina'>Nina</a></li>
-                    </ul>
-                </div>
-                <div class="footer__column">
-                    <h4>Empresa</h4>
-                    <ul>
-                        <li><a href='sobre.html'>Sobre Nós</a></li>
-                        <li><a href='index.html#como-trabalhamos'>Como Trabalhamos</a></li>
-                        <li><a href='artigos.html'>Artigos</a></li>
-                        <li><a href='index.html#contato'>Contato</a></li>
-                    </ul>
-                </div>
-                <div class="footer__column">
-                    <h4>Redes</h4>
-                    <ul>
-                        <li><a href="https://www.linkedin.com/company/aulustech/" target="_blank">LinkedIn</a></li>
-                        <li><a href="https://www.instagram.com/aulusneto/" target="_blank">Instagram</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer__bottom">
-                <span>© 2025 Aulus Tech. Todos os direitos reservados.</span>
-                <span>CNPJ: 64.120.480/0001-07</span>
+                <a class='artigo-destaque__link' href='artigo-ciencia-melhoria.html'>
+                    Ler artigo completo
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14" />
+                        <path d="M12 5l7 7-7 7" />
+                    </svg>
+                </a>
             </div>
         </div>
-    </footer>
+    </div>
+</section>
 
-    <!-- JS -->
-    <script>
-        // Animações
-        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+<!-- GRID DE ARTIGOS -->
+<section class="artigos">
+    <div class="container">
+        <div class="artigos__grid">
+            <!-- Artigo 1 -->
+            <article class="artigo-card artigo-card--ocean fade-in">
+                <a href='artigo-consultorio-futuro.html'>
+                    <div class="artigo-card__image">
+                        <img src="assets/images/og-consultorio-futuro.png" alt="O consultório do futuro">
+                    </div>
+                </a>
+                <div class="artigo-card__content">
+                    <p class="artigo-card__tag">Gestão em Saúde</p>
+                    <h3 class="artigo-card__title">O consultório do futuro: menos burocracia, mais cuidado</h3>
+                    <p class="artigo-card__excerpt">Como a automação inteligente está devolvendo tempo aos
+                        profissionais de saúde para o que realmente importa.</p>
+                    <div class="artigo-card__footer">
+                        <span class="artigo-card__date">20 Dez 2025</span>
+                        <span class="artigo-card__read">8 min <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M5 12h14" />
+                                <path d="M12 5l7 7-7 7" />
+                            </svg></span>
+                    </div>
+                </div>
+            </article>
 
-        // Filtro de categorias
-        document.querySelectorAll('.categoria-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.categoria-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-            });
+            <!-- Artigo 2 -->
+            <article class="artigo-card artigo-card--mint fade-in">
+                <a href='artigo-prenatal-digital.html'>
+                    <div class="artigo-card__image">
+                        <img src="assets/images/og-prenatal-digital.png" alt="Pré-natal digital">
+                    </div>
+                </a>
+                <div class="artigo-card__content">
+                    <p class="artigo-card__tag">Saúde da Mulher</p>
+                    <h3 class="artigo-card__title">Pré-natal digital: como a tecnologia pode salvar vidas</h3>
+                    <p class="artigo-card__excerpt">O potencial da digitalização do acompanhamento gestacional para
+                        reduzir mortalidade materna no Brasil.</p>
+                    <div class="artigo-card__footer">
+                        <span class="artigo-card__date">15 Dez 2025</span>
+                        <span class="artigo-card__read">10 min <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14" />
+                                <path d="M12 5l7 7-7 7" />
+                            </svg></span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Artigo 3 -->
+            <article class="artigo-card artigo-card--navy fade-in">
+                <a href='artigo-ia-medicina.html'>
+                    <div class="artigo-card__image">
+                        <img src="assets/images/og-ia-medicina.png" alt="IA na Medicina">
+                    </div>
+                </a>
+                <div class="artigo-card__content">
+                    <p class="artigo-card__tag">Inteligência Artificial</p>
+                    <h3 class="artigo-card__title">IA na medicina: assistente ou substituto?</h3>
+                    <p class="artigo-card__excerpt">Uma reflexão sobre os limites éticos e práticos da inteligência
+                        artificial no cuidado em saúde.</p>
+                    <div class="artigo-card__footer">
+                        <span class="artigo-card__date">10 Dez 2025</span>
+                        <span class="artigo-card__read">12 min <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14" />
+                                <path d="M12 5l7 7-7 7" />
+                            </svg></span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Artigo 4 -->
+            <article class="artigo-card artigo-card--teal fade-in">
+                <a href='artigo-pdsa-ubs.html'>
+                    <div class="artigo-card__image">
+                        <img src="assets/images/og-pdsa-ubs.png" alt="PDSA na prática">
+                    </div>
+                </a>
+                <div class="artigo-card__content">
+                    <p class="artigo-card__tag">Casos Práticos</p>
+                    <h3 class="artigo-card__title">PDSA na prática: reduzindo tempo de espera em UBS</h3>
+                    <p class="artigo-card__excerpt">Como uma equipe usou ciclos de melhoria para reduzir em 40% o
+                        tempo de espera dos pacientes.</p>
+                    <div class="artigo-card__footer">
+                        <span class="artigo-card__date">5 Dez 2025</span>
+                        <span class="artigo-card__read">7 min <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M5 12h14" />
+                                <path d="M12 5l7 7-7 7" />
+                            </svg></span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Artigo 5 -->
+            <article class="artigo-card artigo-card--ocean fade-in">
+                <a href='artigo-dashboard-indicadores.html'>
+                    <div class="artigo-card__image">
+                        <img src="assets/images/og-dashboard-indicadores.png" alt="Dashboard de indicadores">
+                    </div>
+                </a>
+                <div class="artigo-card__content">
+                    <p class="artigo-card__tag">Gestão em Saúde</p>
+                    <h3 class="artigo-card__title">Dashboard de indicadores: o que realmente importa medir</h3>
+                    <p class="artigo-card__excerpt">Guia prático para construir painéis de indicadores que geram
+                        ação, não apenas informação.</p>
+                    <div class="artigo-card__footer">
+                        <span class="artigo-card__date">1 Dez 2025</span>
+                        <span class="artigo-card__read">9 min <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M5 12h14" />
+                                <path d="M12 5l7 7-7 7" />
+                            </svg></span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Artigo 6 -->
+            <article class="artigo-card artigo-card--mint fade-in">
+                <a href='artigo-ishikawa.html'>
+                    <div class="artigo-card__image">
+                        <img src="assets/images/og-ishikawa.png" alt="Diagrama de Ishikawa">
+                    </div>
+                </a>
+                <div class="artigo-card__content">
+                    <p class="artigo-card__tag">Ciência da Melhoria</p>
+                    <h3 class="artigo-card__title">Diagrama de Ishikawa: encontrando a raiz do problema</h3>
+                    <p class="artigo-card__excerpt">Ferramenta clássica da qualidade aplicada ao contexto da saúde
+                        com exemplos práticos.</p>
+                    <div class="artigo-card__footer">
+                        <span class="artigo-card__date">28 Nov 2025</span>
+                        <span class="artigo-card__read">6 min <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M5 12h14" />
+                                <path d="M12 5l7 7-7 7" />
+                            </svg></span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+<!-- NEWSLETTER -->
+<section class="newsletter">
+    <div class="container">
+        <div class="newsletter__container fade-in">
+            <div class="newsletter__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                </svg>
+            </div>
+            <h2 class="newsletter__title">Receba novos artigos por email</h2>
+            <p class="newsletter__text">
+                Insights semanais sobre ciência da melhoria, inovação em saúde e
+                novidades da Aulus Tech direto na sua caixa de entrada.
+            </p>
+            <form class="newsletter__form">
+                <input type="email" class="newsletter__input" placeholder="Seu melhor e-mail" required>
+                <button type="submit" class="newsletter__btn">Inscrever</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer"
+    style="padding: 60px 0 24px; background: rgba(255, 255, 255, 0.6); border-top: 1px solid rgba(0,0,0,0.06); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
+    <div class="container">
+        <div class="footer__grid"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px;">
+            <div class="footer__brand" style="max-width: 300px;">
+                <div class="footer__logo" style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                    <img src="assets/images/logo-icon-nobg.png" alt="Aulus Tech" style="height: 32px; width: auto;">
+                    <span
+                        style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; color: var(--color-navy); letter-spacing: -0.5px;">aulustech</span>
+                </div>
+                <p style="font-size: 14px; color: var(--color-gray-500); line-height: 1.6;">Tecnologia que amplifica a
+                    capacidade humana de cuidar.</p>
+            </div>
+            <div class="footer__column">
+                <h4
+                    style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; color: var(--color-gray-900); margin-bottom: 16px;">
+                    Produtos</h4>
+                <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px;">
+                    <li><a href='produtos.html'
+                            style="color: var(--color-gray-500); text-decoration: none; font-size: 14px; transition: color 0.2s;">SonIA</a>
+                    </li>
+                    <li><a href='produtos.html'
+                            style="color: var(--color-gray-500); text-decoration: none; font-size: 14px; transition: color 0.2s;">Melhoria360</a>
+                    </li>
+                    <li><a href='produtos.html'
+                            style="color: var(--color-gray-500); text-decoration: none; font-size: 14px; transition: color 0.2s;">Nina</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer__column">
+                <h4
+                    style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; color: var(--color-gray-900); margin-bottom: 16px;">
+                    Empresa</h4>
+                <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px;">
+                    <li><a href='sobre.html'
+                            style="color: var(--color-gray-500); text-decoration: none; font-size: 14px; transition: color 0.2s;">Sobre
+                            Nós</a></li>
+                    <li><a href='index.html#como-trabalhamos'
+                            style="color: var(--color-gray-500); text-decoration: none; font-size: 14px; transition: color 0.2s;">Como
+                            Trabalhamos</a></li>
+                    <li><a href='artigos.html'
+                            style="color: var(--color-gray-500); text-decoration: none; font-size: 14px; transition: color 0.2s;">Artigos</a>
+                    </li>
+                    <li><a href='index.html#contato'
+                            style="color: var(--color-gray-500); text-decoration: none; font-size: 14px; transition: color 0.2s;">Contato</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer__column">
+                <h4
+                    style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; color: var(--color-gray-900); margin-bottom: 16px;">
+                    Redes</h4>
+                <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px;">
+                    <li><a href="https://www.linkedin.com/company/aulustech/" target="_blank"
+                            style="color: var(--color-gray-500); text-decoration: none; font-size: 14px; transition: color 0.2s;">LinkedIn</a>
+                    </li>
+                    <li><a href="https://www.instagram.com/aulusneto/" target="_blank"
+                            style="color: var(--color-gray-500); text-decoration: none; font-size: 14px; transition: color 0.2s;">Instagram</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer__bottom"
+            style="display: flex; justify-content: space-between; align-items: center; padding-top: 24px; border-top: 1px solid rgba(0,0,0,0.06); font-size: 12px; color: var(--color-gray-400); gap: 16px; flex-wrap: wrap;">
+            <span>© 2025 Aulus Tech. Todos os direitos reservados.</span>
+            <span>CNPJ: 64.120.480/0001-07</span>
+        </div>
+    </div>
+</footer>
+
+<!-- JS -->
+<script>
+    // Animações
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
         });
-    </script>
-    <script>
+    }, observerOptions);
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Filtro de categorias
+    document.querySelectorAll('.categoria-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.categoria-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
+</script>
+<script>
     function toggleMenu() {
         document.querySelector('.nav__hamburger').classList.toggle('active');
         document.getElementById('mobileMenu').classList.toggle('active');
         document.body.classList.toggle('menu-open');
     }
-    </script>
+</script>
 </body>
+
 </html>
-
-
-
-
-
-
-
-
-
-

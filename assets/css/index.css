@@ -1,0 +1,246 @@
+/* ==========================================================================
+   AULUSTECH - GLOBAL STYLES (LIGHT MODE + GLASSMORPHISM)
+   ========================================================================== */
+
+:root {
+    /* FastQI Base Colors (Translated to Aulustech Context) */
+    --color-primary: #1E3A5F;      /* Navy Blue - Authority & Trust */
+    --color-secondary: #2BB3A7;    /* Teal - Medical/Tech */
+    --color-accent: #4ADEAF;       /* Mint - Innovation/Highlight */
+    --color-brand-cyan: #1B7EA6;   /* Ocean - Depth */
+    
+    /* Light Mode Backgrounds */
+    --bg-main: #FAFAFA;            /* Very Light Gray/Off-white for main bg */
+    --bg-glass: rgba(255, 255, 255, 0.75); /* Translucent White for cards/panels */
+    --bg-glass-strong: rgba(255, 255, 255, 0.9);
+    --bg-glass-hover: rgba(255, 255, 255, 0.95);
+    
+    /* Text Colors */
+    --text-primary: #0F172A;       /* Almost Black for high contrast headings */
+    --text-secondary: #475569;     /* Slate for body text */
+    --text-muted: #94A3B8;         /* Light Slate for meta info */
+    --text-inverse: #FFFFFF;       /* White text on dark elements */
+    
+    /* Glassmorphism Variables */
+    --glass-border: 1px solid rgba(255, 255, 255, 0.6);
+    --glass-border-hover: 1px solid rgba(43, 179, 167, 0.3); /* Teal border on hover */
+    --glass-shadow: 0 8px 32px rgba(30, 58, 95, 0.05); /* Soft navy shadow */
+    --glass-shadow-hover: 0 12px 48px rgba(30, 58, 95, 0.1);
+    --glass-blur: blur(12px);
+    
+    /* Typography */
+    --font-display: 'Sora', sans-serif;
+    --font-body: 'Inter', 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    
+    /* Layout Tokens */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+    --radius-full: 9999px;
+    
+    --space-xs: 8px;
+    --space-sm: 16px;
+    --space-md: 32px;
+    --space-lg: 64px;
+    --space-xl: 128px;
+}
+
+/* Base Styles */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    background-color: var(--bg-main);
+    /* Subtle organic pattern or gradient for the background to make glass pop */
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(43, 179, 167, 0.05) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(30, 58, 95, 0.05) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(74, 222, 175, 0.05) 0px, transparent 50%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-md);
+}
+
+/* Typography Classes */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: var(--text-primary);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-brand-cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    padding: 14px 28px;
+    border-radius: var(--radius-full);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn--primary {
+    background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-brand-cyan) 100%);
+    color: var(--text-inverse);
+    box-shadow: 0 4px 15px rgba(43, 179, 167, 0.2);
+}
+
+.btn--primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(43, 179, 167, 0.3);
+    color: var(--text-inverse);
+}
+
+.btn--outline {
+    background: var(--bg-glass);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    color: var(--color-primary);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+.btn--outline:hover {
+    background: var(--bg-glass-hover);
+    border-color: var(--color-secondary);
+    transform: translateY(-2px);
+    color: var(--color-secondary);
+}
+
+/* Section Globals */
+.section {
+    padding: var(--space-xl) 0;
+    position: relative;
+    z-index: 1;
+}
+
+.section__header {
+    text-align: center;
+    margin-bottom: var(--space-lg);
+    position: relative;
+}
+
+.section__label {
+    display: inline-block;
+    color: var(--color-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: var(--space-sm);
+    background: rgba(43, 179, 167, 0.1);
+    padding: 6px 16px;
+    border-radius: var(--radius-full);
+}
+
+.section__title {
+    font-size: 40px;
+    margin-bottom: var(--space-sm);
+}
+
+.section__subtitle {
+    font-size: 18px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Glass Card Base */
+.glass-card {
+    background: var(--bg-glass);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--glass-shadow);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--glass-shadow-hover);
+    border: var(--glass-border-hover);
+    background: var(--bg-glass-strong);
+}
+
+/* Utility Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+    .section {
+        padding: var(--space-lg) 0;
+    }
+    
+    .section__title {
+        font-size: 32px;
+    }
+    
+    .section__subtitle {
+        font-size: 16px;
+    }
+}
