@@ -6,3 +6,5 @@ Sitemap: https://aulustech.com.br/sitemap.xml
 
 Disallow: /.netlify/
 Disallow: /.git/
+Disallow: /backup-2025-12-30-0945/
+Disallow: /teste-mapa.html
