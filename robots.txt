@@ -4,5 +4,4 @@ Allow: /
 
 Sitemap: https://aulusneto.com/sitemap.xml
 
-Disallow: /.netlify/
 Disallow: /.git/
