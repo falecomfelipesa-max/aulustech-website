@@ -1,8 +1,7 @@
-﻿# Robots.txt para aulustech.com.br
+﻿# Robots.txt para aulusneto.com
 User-agent: *
 Allow: /
 
-Sitemap: https://aulustech.com.br/sitemap.xml
+Sitemap: https://aulusneto.com/sitemap.xml
 
-Disallow: /.netlify/
 Disallow: /.git/
